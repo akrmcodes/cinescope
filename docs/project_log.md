@@ -5,6 +5,21 @@ Agents must append an entry after every completed task.
 
 ---
 
+## 2026-07-29 — Phase 1.4 TMDB API constants
+
+**Phase:** Phase 1 — Project Initialization  
+**Status:** Done
+
+### What changed
+- Created `lib/core/services/api_constants.dart` with TMDB `baseUrl`, `apiKey`, `imageBase`, `posterSize`, and `backdropSize`
+- Used API Key (v3 auth) from TMDB developer settings
+- Marked all Phase 1.4 checklist items complete in `docs/roadmap.md`
+
+### Notes
+- `ApiService` (Phase 3) will read these constants for Dio requests and image URLs
+- `backendBaseUrl` is added later in Phase 2 after Render deploy
+- Next: Phase 1.5 — Firebase project setup and `flutterfire configure`
+
 ## 2026-07-29 — Phase 1.3 dependency installation verified
 
 **Phase:** Phase 1 — Project Initialization  

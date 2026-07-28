@@ -105,11 +105,11 @@ dependencies:
 
 **1.4 TMDB API Key Registration**
 
-- [ ] Create a free account at [themoviedb.org](https://www.themoviedb.org/)
-- [ ] Navigate to **Settings → API** → Request a Developer API key
-- [ ] Use "Educational / Student Project" as the use case
-- [ ] Copy the **API Key (v3 auth)** string
-- [ ] Create `lib/core/services/api_constants.dart` with constants:
+- [x] Create a free account at [themoviedb.org](https://www.themoviedb.org/)
+- [x] Navigate to **Settings → API** → Request a Developer API key
+- [x] Use "Educational / Student Project" as the use case
+- [x] Copy the **API Key (v3 auth)** string
+- [x] Create `lib/core/services/api_constants.dart` with constants:
   - `baseUrl = 'https://api.themoviedb.org/3'`
   - `apiKey = 'YOUR_KEY_HERE'`
   - `imageBase = 'https://image.tmdb.org/t/p/'`
