@@ -41,32 +41,32 @@ Firebase     (5 min)     (Models,    (Cubits)     (Screens)
 
 **1.1 Flutter Project Creation**
 
-- [ ] Run `flutter doctor` and confirm Flutter SDK is on the stable channel
-- [ ] Run `flutter create --org com.cinescope cinescope` to scaffold the project
-- [ ] Open the project in your IDE and confirm it compiles with `flutter run`
-- [ ] Delete the default contents of `lib/main.dart` (will be rewritten)
-- [ ] Delete `test/widget_test.dart`
+- [x] Run `flutter doctor` and confirm Flutter SDK is on the stable channel
+- [x] Run `flutter create --org com.cinescope cinescope` to scaffold the project
+- [x] Open the project in your IDE and confirm it compiles with `flutter run`
+- [x] Delete the default contents of `lib/main.dart` (will be rewritten)
+- [x] Delete `test/widget_test.dart`
 
 **1.2 Feature-Based Folder Architecture**
 
 Create the full folder structure:
 
-- [ ] Create `lib/app/`
-- [ ] Create `lib/core/services/`
-- [ ] Create `lib/core/widgets/`
-- [ ] Create `lib/features/auth/data/`
-- [ ] Create `lib/features/auth/logic/`
-- [ ] Create `lib/features/auth/presentation/`
-- [ ] Create `lib/features/watchlist/data/`
-- [ ] Create `lib/features/watchlist/logic/`
-- [ ] Create `lib/features/watchlist/presentation/`
-- [ ] Create `lib/features/movies/data/models/`
-- [ ] Create `lib/features/movies/logic/home/`
-- [ ] Create `lib/features/movies/logic/search/`
-- [ ] Create `lib/features/movies/logic/detail/`
-- [ ] Create `lib/features/movies/presentation/`
-- [ ] Create `lib/backend/data/`
-- [ ] Create `lib/backend/logic/`
+- [x] Create `lib/app/`
+- [x] Create `lib/core/services/`
+- [x] Create `lib/core/widgets/`
+- [x] Create `lib/features/auth/data/`
+- [x] Create `lib/features/auth/logic/`
+- [x] Create `lib/features/auth/presentation/`
+- [x] Create `lib/features/watchlist/data/`
+- [x] Create `lib/features/watchlist/logic/`
+- [x] Create `lib/features/watchlist/presentation/`
+- [x] Create `lib/features/movies/data/models/`
+- [x] Create `lib/features/movies/logic/home/`
+- [x] Create `lib/features/movies/logic/search/`
+- [x] Create `lib/features/movies/logic/detail/`
+- [x] Create `lib/features/movies/presentation/`
+- [x] Create `lib/backend/data/`
+- [x] Create `lib/backend/logic/`
 
 Terminal shortcut:
 

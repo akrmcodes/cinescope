@@ -5,6 +5,21 @@ Agents must append an entry after every completed task.
 
 ---
 
+## 2026-07-29 — Phase 1.2 feature-based folder architecture
+
+**Phase:** Phase 1 — Project Initialization  
+**Status:** Done
+
+### What changed
+- Created full MVVM + feature-based folder tree under `lib/` per `docs/roadmap.md`
+- Added `lib/app/`, `lib/core/{services,widgets}/`, `lib/features/{auth,watchlist,movies}/`, `lib/backend/{data,logic}/`
+- Movies feature includes `data/models/` and `logic/{home,search,detail}/` subfolders
+- Added `.gitkeep` in each new directory so Git tracks the empty structure for the team
+- Marked all Phase 1.2 checklist items complete in `docs/roadmap.md`
+
+### Notes
+- Next: Phase 1.3 — add dependencies to `pubspec.yaml` and run `flutter pub get`
+
 ## 2026-07-29 — Cursor AI rules & project agent setup
 
 **Phase:** Project tooling / Phase 0  
