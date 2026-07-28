@@ -5,6 +5,22 @@ Agents must append an entry after every completed task.
 
 ---
 
+## 2026-07-29 — Phase 1.3 dependency installation verified
+
+**Phase:** Phase 1 — Project Initialization  
+**Status:** Done
+
+### What changed
+- Verified all 9 course dependencies in `pubspec.yaml` resolve with `flutter pub get` (zero errors)
+- Confirmed locked versions: `flutter_bloc` 9.1.1, `dio` 5.11.0, `firebase_core` 4.12.1, `firebase_auth` 6.5.6, `cloud_firestore` 6.7.1, `google_sign_in` 7.2.0, `shared_preferences` 2.5.5, `cached_network_image` 3.4.1, `equatable` 2.1.0
+- Updated `docs/roadmap.md` and `docs/plan.md` with verified caret versions (`dio`, `cloud_firestore`, `shared_preferences` minor bumps)
+- Marked Phase 1.3 checklist items complete in `docs/roadmap.md`
+
+### Notes
+- `flutter pub outdated`: all direct dependencies up-to-date; only transitive dev tools show newer incompatible versions (safe to ignore)
+- `dart analyze lib`: no issues
+- Next: Phase 1.4 — TMDB API key in `api_constants.dart`
+
 ## 2026-07-29 — Phase 1.2 feature-based folder architecture
 
 **Phase:** Phase 1 — Project Initialization  

@@ -122,19 +122,19 @@ View (Screen) ──uses──▶ ViewModel (Cubit) ──uses──▶ Model (D
 
 ### Packages (`pubspec.yaml`)
 
-| Package | Purpose | Why We Need It |
-|---|---|---|
-| `flutter_bloc` | Cubit state management | Professor requires Cubit |
-| `dio` | HTTP networking | Professor requires `dio` for API calls |
-| `firebase_core` | Firebase initialization | Required for Firebase services |
-| `firebase_auth` | Firebase Authentication | Feature 1 |
-| `cloud_firestore` | Firebase Firestore | Feature 2 (Watchlist) |
-| `google_sign_in` | Google OAuth flow | Login method |
-| `shared_preferences` | Local key-value storage | Professor requires SharedPreferences |
-| `cached_network_image` | Image caching & placeholders | Smooth image loading |
-| `equatable` | Value equality for states | Clean Cubit states |
+| Package | Version | Purpose | Why We Need It |
+|---|---|---|---|
+| `flutter_bloc` | ^9.1.1 | Cubit state management | Professor requires Cubit |
+| `dio` | ^5.11.0 | HTTP networking | Professor requires `dio` for API calls |
+| `firebase_core` | ^4.12.1 | Firebase initialization | Required for Firebase services |
+| `firebase_auth` | ^6.5.6 | Firebase Authentication | Feature 1 |
+| `cloud_firestore` | ^6.7.1 | Firebase Firestore | Feature 2 (Watchlist) |
+| `google_sign_in` | ^7.2.0 | Google OAuth flow | Login method |
+| `shared_preferences` | ^2.5.5 | Local key-value storage | Professor requires SharedPreferences |
+| `cached_network_image` | ^3.4.1 | Image caching & placeholders | Smooth image loading |
+| `equatable` | ^2.1.0 | Value equality for states | Clean Cubit states |
 
-> **Note:** We use only **9 packages**. Every single one is justified by a professor requirement. No unnecessary complexity.
+> **Note:** We use only **9 packages**. Every single one is justified by a professor requirement. No unnecessary complexity. Versions verified with `flutter pub get` on 2026-07-29 (zero resolution errors).
 
 ---
 

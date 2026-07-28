@@ -90,18 +90,18 @@ dependencies:
   flutter:
     sdk: flutter
   flutter_bloc: ^9.1.1
-  dio: ^5.10.0
+  dio: ^5.11.0
   firebase_core: ^4.12.1
   firebase_auth: ^6.5.6
-  cloud_firestore: ^6.6.0
+  cloud_firestore: ^6.7.1
   google_sign_in: ^7.2.0
-  shared_preferences: ^2.5.3
+  shared_preferences: ^2.5.5
   cached_network_image: ^3.4.1
   equatable: ^2.1.0
 ```
 
-- [ ] Add all 9 dependencies to `pubspec.yaml`
-- [ ] Run `flutter pub get` and confirm zero errors
+- [x] Add all 9 dependencies to `pubspec.yaml`
+- [x] Run `flutter pub get` and confirm zero errors
 
 **1.4 TMDB API Key Registration**
 
@@ -761,15 +761,17 @@ Practice these common modification requests:
 ```yaml
 dependencies:
   flutter_bloc: ^9.1.1          # Cubit state management (professor requirement)
-  dio: ^5.10.0                  # HTTP client (professor requirement)
+  dio: ^5.11.0                  # HTTP client (professor requirement)
   firebase_core: ^4.12.1        # Firebase init
   firebase_auth: ^6.5.6         # Feature 1: Authentication
-  cloud_firestore: ^6.6.0       # Feature 2: Watchlist
+  cloud_firestore: ^6.7.1       # Feature 2: Watchlist
   google_sign_in: ^7.2.0        # Google OAuth
-  shared_preferences: ^2.5.3    # Local storage (professor requirement)
+  shared_preferences: ^2.5.5    # Local storage (professor requirement)
   cached_network_image: ^3.4.1  # Image loading
   equatable: ^2.1.0             # State equality
 ```
+
+> **Verified (2026-07-29):** `flutter pub get` resolves with zero errors. Locked versions: `dio` 5.11.0, `cloud_firestore` 6.7.1, `shared_preferences` 2.5.5 (minor bumps from earlier draft; all compatible).
 
 ---
 
