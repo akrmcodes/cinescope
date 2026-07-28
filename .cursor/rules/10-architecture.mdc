@@ -1,0 +1,43 @@
+---
+description: MVVM + Feature-Based folder rules for CineScope lib/ structure
+alwaysApply: false
+globs: lib/**/*.dart
+---
+
+# Architecture Rules
+
+Follow `@docs/plan.md` folder layout exactly. Do not invent new top-level folders under `lib/`.
+
+## Layers
+
+| Layer | Folder | Role |
+|---|---|---|
+| Model | `data/` | Models, services, repository |
+| ViewModel | `logic/` | Cubit + state files |
+| View | `presentation/` | Screens only |
+
+## Dependency Direction
+
+```
+presentation → logic → data
+```
+
+- Screens call Cubit methods and read Cubit state
+- Cubits call services/repositories
+- Data layer never imports UI or Cubits
+
+## Features
+
+- `features/auth/` — Google Sign-In (Firebase Auth)
+- `features/watchlist/` — Firestore watchlist CRUD
+- `features/movies/` — TMDB trending, popular, search, detail
+- `backend/` — bonus recommendation API client + Cubit
+- `core/` — shared Dio API, constants, prefs, widgets
+- `app/` — `MaterialApp`, theme, providers
+
+## File Naming
+
+- `*_cubit.dart` + `*_state.dart` as a pair
+- `*_service.dart` for Firebase/API wrappers
+- `*_screen.dart` for pages
+- `*_repository.dart` only where the plan specifies it

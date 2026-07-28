@@ -1,0 +1,37 @@
+---
+description: Bonus Express backend conventions for CineScope server/
+alwaysApply: false
+globs: "server/**/*"
+---
+
+# Bonus Backend (`server/`)
+
+Ultra-simple Node.js + Express for +3 bonus marks. Keep it tiny.
+
+## Allowed Files
+
+```
+server/
+├── package.json
+├── index.js
+└── data.json
+```
+
+Do not add frameworks, databases, ORMs, auth, or middleware beyond Express defaults.
+
+## Behavior
+
+- `GET /` → status JSON
+- `GET /api/recommendation` → recommendation from `data.json`
+- Port: `process.env.PORT || 3000`
+
+## Flutter Side
+
+- Client: `lib/backend/data/backend_service.dart` (Dio)
+- State: `RecommendationCubit`
+- Home shows a small “Staff Pick” card; if the backend sleeps/fails, **hide** the section — never crash the app
+
+## Deploy
+
+Render free tier: root directory `server`, build `npm install`, start `npm start`.
+Save the live URL in `ApiConstants.backendBaseUrl`.

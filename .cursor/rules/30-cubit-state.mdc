@@ -1,0 +1,54 @@
+---
+description: Cubit state-management patterns for CineScope (flutter_bloc)
+alwaysApply: false
+globs: "**/logic/**/*.dart"
+---
+
+# Cubit Patterns
+
+Use Cubit only (not full Bloc with Events). Package: `flutter_bloc`.
+
+## State Pattern
+
+Every Cubit follows:
+
+1. `*Initial`
+2. `*Loading` (when async work starts)
+3. `*Loaded(...)` or feature-specific success states
+4. `*Error(String message)`
+
+All states extend `Equatable` and override `props`.
+
+## Cubit Shape
+
+```dart
+class HomeCubit extends Cubit<HomeState> {
+  HomeCubit(this._repository) : super(HomeInitial());
+
+  final MovieRepository _repository;
+
+  Future<void> fetchHomeData() async {
+    emit(HomeLoading());
+    try {
+      // fetch...
+      emit(HomeLoaded(trending: ..., popular: ...));
+    } catch (e) {
+      emit(HomeError(e.toString()));
+    }
+  }
+}
+```
+
+## Rules
+
+- One Cubit per concern (`AuthCubit`, `HomeCubit`, `SearchCubit`, …)
+- Constructor-inject services/repositories (no service locators)
+- UI uses `BlocBuilder` / `BlocListener` — never call services from screens
+- `SearchCubit`: debounce ~500ms with `Timer`; cancel in `close()`
+- Keep methods named after user intent: `signInWithGoogle`, `addMovie`, `search`
+
+## Do Not
+
+- Mix multiple unrelated features in one Cubit
+- Emit states from outside the Cubit
+- Use `Bloc` + `Event` classes (unnecessary complexity for this course)

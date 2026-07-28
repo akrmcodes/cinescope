@@ -1,0 +1,35 @@
+---
+description: Keep all CineScope code simple, readable, and easy for students to explain
+alwaysApply: true
+---
+
+# Simplicity First
+
+This app will be explained by students. Every change must stay teachable.
+
+## Do
+
+- Short files, clear names, one responsibility per file
+- Standard Flutter widgets taught in class (`ListView`, `GridView`, `Column`, `BlocBuilder`, etc.)
+- Tri-state Cubit pattern: Initial → Loading → Loaded / Error
+- Simple navigation: `Navigator.push` / `pushNamed` (no complex routers)
+- Brief `///` docs on public classes and methods
+
+## Do Not
+
+- Add packages not in `docs/plan.md`
+- Introduce GetX, Riverpod, Provider, go_router, freezed, code generation, DI frameworks
+- Over-abstract (no deep inheritance, no premature “utils” layers)
+- Write clever one-liners students cannot explain
+- Build elaborate animations, custom painters, or complex theming beyond `theme.dart`
+
+## Design UI Simply
+
+- Dark theme only: Amber `#F5A623`, background `#121212`, surface `#1E1E1E`
+- Movie posters as the visual focus; minimal chrome
+- Reuse `MovieCard`, `LoadingIndicator`, `ErrorView` from `lib/core/widgets/`
+- No card-heavy dashboards, no decorative clutter
+
+## When Unsure
+
+Choose the option that is **easier to defend in 30 seconds**.

@@ -1,0 +1,40 @@
+---
+description: Dart and Flutter coding conventions for CineScope student-friendly code
+alwaysApply: false
+globs: "**/*.dart"
+---
+
+# Dart / Flutter Conventions
+
+## Style
+
+- Prefer `const` constructors where possible
+- Use meaningful names: `fetchHomeData`, not `getData` / `doStuff`
+- Keep functions short; extract only when it improves clarity
+- Avoid nested ternary operators — use `if` or early returns
+
+## Models
+
+- Extend `Equatable` for models and states used in Cubits
+- Always provide `fromJson` / `toJson` when the plan requires them
+- Null-safe defaults in factories (`?? ''`, `?? 0`, `?? 'Unknown'`)
+
+## Async & Errors
+
+- Use `async`/`await` (no raw `.then` chains)
+- Catch `DioException` in API methods; emit Error states in Cubits
+- Never leave empty `catch` blocks
+
+## Imports
+
+- Relative imports within a feature are fine; keep them tidy
+- Remove unused imports before finishing a task
+
+## Comments
+
+```dart
+/// Loads trending and popular movies for the home screen.
+class HomeCubit extends Cubit<HomeState> { ... }
+```
+
+Explain *why* only when non-obvious. Do not narrate every line.
