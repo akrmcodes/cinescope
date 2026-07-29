@@ -5,6 +5,21 @@ Agents must append an entry after every completed task.
 
 ---
 
+## 2026-07-29 — Phase 3.1 & 3.2 movie models
+
+**Phase:** Phase 3 — Data Layer  
+**Status:** Done
+
+### What changed
+- Created `lib/features/movies/data/models/movie.dart` — `Movie` with `fromJson`, `toJson`, `Equatable`
+- Created `lib/features/movies/data/models/movie_detail.dart` — `MovieDetail` with `fromJson`, `Equatable`
+- TMDB field mapping per roadmap (`poster_path`, `vote_average`, `genres`, etc.)
+- Marked Phase 3.1 and 3.2 checklist items complete in `docs/roadmap.md`
+
+### Notes
+- `Movie.toJson()` uses TMDB-style keys so `WatchlistService` can round-trip via `Movie.fromJson()`
+- Next: Phase 3.3 — `ApiService` (Dio + 4 TMDB endpoints)
+
 ## 2026-07-29 — Phase 2 complete (Render deploy + validation gate)
 
 **Phase:** Phase 2 — Bonus Backend  

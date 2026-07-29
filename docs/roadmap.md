@@ -277,28 +277,28 @@ npm start
 
 **3.1 Movie Model**
 
-- [ ] Create `lib/features/movies/data/models/movie.dart`
-- [ ] Define class `Movie` with fields:
+- [x] Create `lib/features/movies/data/models/movie.dart`
+- [x] Define class `Movie` with fields:
   - `id` (`int`)
   - `title` (`String`)
   - `posterPath` (`String`)
   - `rating` (`double`)
   - `releaseDate` (`String`)
   - `overview` (`String`)
-- [ ] Implement factory `Movie.fromJson(Map<String, dynamic> json)`:
+- [x] Implement factory `Movie.fromJson(Map<String, dynamic> json)`:
   - `id` ← `json['id']`
   - `title` ← `json['title']`
   - `posterPath` ← `json['poster_path'] ?? ''`
   - `rating` ← `(json['vote_average'] ?? 0).toDouble()`
   - `releaseDate` ← `json['release_date'] ?? 'Unknown'`
   - `overview` ← `json['overview'] ?? ''`
-- [ ] Implement `Map<String, dynamic> toJson()` (needed for Firestore storage)
-- [ ] Extend `Equatable` and override `props`
+- [x] Implement `Map<String, dynamic> toJson()` (needed for Firestore storage)
+- [x] Extend `Equatable` and override `props`
 
 **3.2 MovieDetail Model**
 
-- [ ] Create `lib/features/movies/data/models/movie_detail.dart`
-- [ ] Define class `MovieDetail` with fields:
+- [x] Create `lib/features/movies/data/models/movie_detail.dart`
+- [x] Define class `MovieDetail` with fields:
   - `id` (`int`)
   - `title` (`String`)
   - `overview` (`String`)
@@ -308,11 +308,11 @@ npm start
   - `releaseDate` (`String`)
   - `runtime` (`int`)
   - `genres` (`List<String>`)
-- [ ] Implement factory `MovieDetail.fromJson(Map<String, dynamic> json)`:
+- [x] Implement factory `MovieDetail.fromJson(Map<String, dynamic> json)`:
   - `runtime` ← `json['runtime'] ?? 0`
   - `genres` ← `(json['genres'] as List).map((g) => g['name'] as String).toList()`
   - `backdropPath` ← `json['backdrop_path'] ?? json['poster_path'] ?? ''`
-- [ ] Extend `Equatable` and override `props`
+- [x] Extend `Equatable` and override `props`
 
 **3.3 API Service (Dio)**
 
