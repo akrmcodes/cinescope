@@ -5,6 +5,7 @@ import 'package:cinescope/core/services/api_service.dart';
 import 'package:cinescope/core/services/prefs_service.dart';
 import 'package:cinescope/features/auth/data/auth_service.dart';
 import 'package:cinescope/features/auth/logic/auth_cubit.dart';
+import 'package:cinescope/features/auth/presentation/splash_screen.dart';
 import 'package:cinescope/features/movies/data/movie_repository.dart';
 import 'package:cinescope/features/movies/logic/detail/detail_cubit.dart';
 import 'package:cinescope/features/movies/logic/home/home_cubit.dart';
@@ -55,28 +56,7 @@ class CineScopeApp extends StatelessWidget {
         title: 'CineScope',
         theme: cineScopeTheme,
         debugShowCheckedModeBanner: false,
-        home: const _AppHomePlaceholder(),
-      ),
-    );
-  }
-}
-
-/// Temporary home until [SplashScreen] is added in Phase 5.4.
-class _AppHomePlaceholder extends StatelessWidget {
-  const _AppHomePlaceholder();
-
-  @override
-  Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(
-        child: Text(
-          'CineScope',
-          style: TextStyle(
-            fontSize: 32,
-            fontWeight: FontWeight.bold,
-            color: Color(0xFFF5A623),
-          ),
-        ),
+        home: const SplashScreen(),
       ),
     );
   }

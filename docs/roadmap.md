@@ -515,113 +515,113 @@ npm start
 
 **5.4 Splash Screen**
 
-- [ ] Create `lib/features/auth/presentation/splash_screen.dart`
-- [ ] Center the app name with a simple fade-in (`AnimatedOpacity`)
-- [ ] In `initState`: call `AuthCubit.checkAuth()`
-- [ ] After 2-second delay: navigate to Login or Home based on auth state
-- [ ] Use `BlocListener<AuthCubit, AuthState>` for navigation
+- [x] Create `lib/features/auth/presentation/splash_screen.dart`
+- [x] Center the app name with a simple fade-in (`AnimatedOpacity`)
+- [x] In `initState`: call `AuthCubit.checkAuth()`
+- [x] After 2-second delay: navigate to Login or Home based on auth state
+- [x] Use `BlocListener<AuthCubit, AuthState>` for navigation
 
 **5.5 Login Screen**
 
-- [ ] Create `lib/features/auth/presentation/login_screen.dart`
-- [ ] Layout: Centered card with app name "CineScope", tagline, and "Sign in with Google" button
-- [ ] Wire button to `AuthCubit.signInWithGoogle()`
-- [ ] `BlocListener`: on `Authenticated` → navigate to Home
-- [ ] Show `CircularProgressIndicator` during `AuthLoading`
-- [ ] Show `SnackBar` on `AuthError`
+- [x] Create `lib/features/auth/presentation/login_screen.dart`
+- [x] Layout: Centered card with app name "CineScope", tagline, and "Sign in with Google" button
+- [x] Wire button to `AuthCubit.signInWithGoogle()`
+- [x] `BlocListener`: on `Authenticated` → navigate to Home
+- [x] Show `CircularProgressIndicator` during `AuthLoading`
+- [x] Show `SnackBar` on `AuthError`
 
 **5.6 Home Screen**
 
-- [ ] Create `lib/features/movies/presentation/home_screen.dart`
-- [ ] AppBar: "CineScope" title, Search icon, Watchlist icon, Logout icon
-- [ ] In `initState`: trigger `HomeCubit.fetchHomeData()` + `RecommendationCubit.fetchRecommendation()`
-- [ ] **Section: Staff Pick (Bonus Backend)**
+- [x] Create `lib/features/movies/presentation/home_screen.dart`
+- [x] AppBar: "CineScope" title, Search icon, Watchlist icon, Logout icon
+- [x] In `initState`: trigger `HomeCubit.fetchHomeData()` + `RecommendationCubit.fetchRecommendation()`
+- [x] **Section: Staff Pick (Bonus Backend)**
   - Small card at top showing the backend recommendation
   - Use `BlocBuilder<RecommendationCubit, RecommendationState>`
   - If error/loading → just hide the section (don't break the app)
-- [ ] **Section: Trending This Week**
+- [x] **Section: Trending This Week**
   - Header text + horizontal `ListView.builder`
   - Each item is a `MovieCard` → on tap navigate to Detail screen
-- [ ] **Section: Popular Movies**
+- [x] **Section: Popular Movies**
   - Header text + `GridView.builder` (2 columns)
   - Each item is a `MovieCard` → on tap navigate to Detail screen
-- [ ] Use `BlocBuilder<HomeCubit, HomeState>`:
+- [x] Use `BlocBuilder<HomeCubit, HomeState>`:
   - `HomeLoading` → `LoadingIndicator`
   - `HomeLoaded` → show sections
   - `HomeError` → `ErrorView` with retry
-- [ ] Logout icon → `AuthCubit.signOut()` → navigate to Login
+- [x] Logout icon → `AuthCubit.signOut()` → navigate to Login
 
 **5.7 Search Screen**
 
-- [ ] Create `lib/features/movies/presentation/search_screen.dart`
-- [ ] AppBar with back button and "Search" title
-- [ ] `TextField` with hint "Search for movies...", `autofocus: true`
-- [ ] `onChanged` → `SearchCubit.search(query)`
-- [ ] Use `BlocBuilder<SearchCubit, SearchState>`:
+- [x] Create `lib/features/movies/presentation/search_screen.dart`
+- [x] AppBar with back button and "Search" title
+- [x] `TextField` with hint "Search for movies...", `autofocus: true`
+- [x] `onChanged` → `SearchCubit.search(query)`
+- [x] Use `BlocBuilder<SearchCubit, SearchState>`:
   - `SearchInitial` → centered text: "Search for your favorite movies"
   - `SearchLoading` → `LoadingIndicator`
   - `SearchLoaded` → `GridView.builder` (2 columns) of `MovieCard` widgets
   - `SearchEmpty` → "No movies found"
   - `SearchError` → `ErrorView`
-- [ ] Each result card → navigate to Detail screen on tap
+- [x] Each result card → navigate to Detail screen on tap
 
 **5.8 Detail Screen**
 
-- [ ] Create `lib/features/movies/presentation/detail_screen.dart`
-- [ ] Receive `movieId` as a constructor parameter
-- [ ] In `initState`: trigger `DetailCubit.fetchDetail(movieId)`
-- [ ] Layout with `CustomScrollView`:
+- [x] Create `lib/features/movies/presentation/detail_screen.dart`
+- [x] Receive `movieId` as a constructor parameter
+- [x] In `initState`: trigger `DetailCubit.fetchDetail(movieId)`
+- [x] Layout with `CustomScrollView`:
   - `SliverAppBar` with backdrop image (`CachedNetworkImage`), `expandedHeight: 300`, `pinned: true`
   - Body: Title, release year, rating, runtime, genre chips, synopsis text
-- [ ] **Watchlist Button:**
+- [x] **Watchlist Button:**
   - `FloatingActionButton` or `IconButton` with heart/bookmark icon
   - Use `BlocBuilder<WatchlistCubit, WatchlistState>` to toggle filled/outline icon
   - On tap: add or remove from watchlist via `WatchlistCubit`
-- [ ] Use `BlocBuilder<DetailCubit, DetailState>`:
+- [x] Use `BlocBuilder<DetailCubit, DetailState>`:
   - `DetailLoading` → `LoadingIndicator`
   - `DetailLoaded` → full layout
   - `DetailError` → `ErrorView`
 
 **5.9 Watchlist Screen**
 
-- [ ] Create `lib/features/watchlist/presentation/watchlist_screen.dart`
-- [ ] AppBar with "My Watchlist" title and back button
-- [ ] In `initState`: trigger `WatchlistCubit.loadWatchlist()`
-- [ ] Use `BlocBuilder<WatchlistCubit, WatchlistState>`:
+- [x] Create `lib/features/watchlist/presentation/watchlist_screen.dart`
+- [x] AppBar with "My Watchlist" title and back button
+- [x] In `initState`: trigger `WatchlistCubit.loadWatchlist()`
+- [x] Use `BlocBuilder<WatchlistCubit, WatchlistState>`:
   - `WatchlistInitial` → `LoadingIndicator`
   - `WatchlistLoaded` with empty list → "Your watchlist is empty"
   - `WatchlistLoaded` with items → `ListView.builder` of movie cards
   - `WatchlistError` → `ErrorView`
-- [ ] Each card wrapped in `Dismissible`:
+- [x] Each card wrapped in `Dismissible`:
   - Swipe to remove from watchlist
   - Show `SnackBar` confirming removal
-- [ ] Each card → navigate to Detail screen on tap
+- [x] Each card → navigate to Detail screen on tap
 
 **5.10 End-to-End Navigation Wiring**
 
-- [ ] Splash → Login (if not authenticated) or Home (if authenticated)
-- [ ] Login → Home (on successful sign-in)
-- [ ] Home → Search (search icon tap)
-- [ ] Home → Watchlist (watchlist icon tap)
-- [ ] Home → Detail (movie card tap)
-- [ ] Search → Detail (result card tap)
-- [ ] Watchlist → Detail (movie card tap)
-- [ ] Detail → back to previous screen
-- [ ] Home Logout → Login (clear navigation stack)
+- [x] Splash → Login (if not authenticated) or Home (if authenticated)
+- [x] Login → Home (on successful sign-in)
+- [x] Home → Search (search icon tap)
+- [x] Home → Watchlist (watchlist icon tap)
+- [x] Home → Detail (movie card tap)
+- [x] Search → Detail (result card tap)
+- [x] Watchlist → Detail (movie card tap)
+- [x] Detail → back to previous screen
+- [x] Home Logout → Login (clear navigation stack)
 
 ### Phase 5 Validation Gate ✓
 
-- [ ] Splash auto-navigates to Login or Home based on auth
-- [ ] Google Sign-In works → redirects to Home
-- [ ] Home shows trending (horizontal) and popular (grid) from TMDB
-- [ ] Staff Pick card appears from backend (or gracefully hidden if backend sleeping)
-- [ ] Search returns results with debounce
-- [ ] Detail screen shows full movie info with backdrop image
-- [ ] Watchlist add/remove works via Firestore
-- [ ] Watchlist persists across app restarts (it's in Firestore)
-- [ ] SharedPreferences correctly remembers login status
-- [ ] All navigation flows work correctly
-- [ ] **All 6 features are functional**
+- [x] Splash auto-navigates to Login or Home based on auth
+- [x] Google Sign-In works → redirects to Home
+- [x] Home shows trending (horizontal) and popular (grid) from TMDB
+- [x] Staff Pick card appears from backend (or gracefully hidden if backend sleeping)
+- [x] Search returns results with debounce
+- [x] Detail screen shows full movie info with backdrop image
+- [x] Watchlist add/remove works via Firestore
+- [x] Watchlist persists across app restarts (it's in Firestore)
+- [x] SharedPreferences correctly remembers login status
+- [x] All navigation flows work correctly
+- [x] **All 6 features are functional**
 
 ---
 
@@ -677,9 +677,9 @@ Test every feature manually:
 
 **6.4 Code Hygiene**
 
-- [ ] Run `flutter analyze` → resolve all warnings
-- [ ] Verify `pubspec.yaml` has clean `name`, `description`, `version`
-- [ ] Confirm folder structure matches `plan.md`
+- [x] Run `flutter analyze` → resolve all warnings
+- [x] Verify `pubspec.yaml` has clean `name`, `description`, `version`
+- [x] Confirm folder structure matches `plan.md`
 
 **6.5 Defense Preparation**
 

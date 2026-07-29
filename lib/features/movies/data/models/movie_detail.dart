@@ -34,8 +34,8 @@ class MovieDetail extends Equatable {
       rating: (json['vote_average'] ?? 0).toDouble(),
       releaseDate: json['release_date'] ?? 'Unknown',
       runtime: json['runtime'] ?? 0,
-      genres: (json['genres'] as List)
-          .map((g) => g['name'] as String)
+      genres: (json['genres'] as List<dynamic>? ?? [])
+          .map((g) => (g as Map<String, dynamic>)['name'] as String)
           .toList(),
     );
   }

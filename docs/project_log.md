@@ -5,6 +5,58 @@ Agents must append an entry after every completed task.
 
 ---
 
+## 2026-07-29 — Phase 6.4 Code hygiene + release fix
+
+**Phase:** Phase 6 — Submission Preparation  
+**Status:** Done
+
+### What changed
+- `flutter analyze` — zero issues across entire project
+- Updated `pubspec.yaml` — proper `description` for CineScope; `name: cinescope`, `version: 1.0.0+1` verified
+- Confirmed `lib/` folder structure matches `docs/plan.md` (plus `firebase_options.dart` and `prefs_service.dart` as required extras)
+- Fixed `MovieDetail.fromJson` — null-safe `genres` parsing (prevents runtime crash)
+- Fixed `android/app/src/main/AndroidManifest.xml` — added `INTERNET` permission for release builds; app label `CineScope`
+- Marked Phase 6.4 checklist complete in `docs/roadmap.md`
+
+### Notes
+- Phase 5 fully complete — all 5.1–5.10 items and validation gate checked
+- Release APKs previously lacked INTERNET in main manifest (only debug/profile had it) — now fixed
+
+## 2026-07-29 — Phase 5.7–5.10 Search, Detail, Watchlist, navigation
+
+**Phase:** Phase 5 — UI & Integration  
+**Status:** Done
+
+### What changed
+- Replaced `search_screen.dart` stub — autofocus `TextField`, debounced `SearchCubit.search`, 2-col grid, all 5 search states, tap → Detail
+- Replaced `detail_screen.dart` stub — `CustomScrollView` + pinned `SliverAppBar` backdrop, title/year/rating/runtime/genres/synopsis, bookmark FAB via `WatchlistCubit`
+- Replaced `watchlist_screen.dart` stub — `loadWatchlist` on open, empty state, `Dismissible` swipe-remove with `SnackBar`, tap → Detail
+- Verified 5.10 navigation flows (Splash/Login/Home/Search/Watchlist/Detail/logout stack clear) already wired from 5.4–5.6
+- Detail screen loads watchlist on open so bookmark icon reflects Firestore state
+- `flutter analyze` — zero issues on all three screens
+- Marked Phase 5.7–5.10 and validation gate complete in `docs/roadmap.md`
+
+### Notes
+- Phase 5 complete — ready for Phase 6 (submission prep)
+- Defense tip: explain debounce in `SearchCubit`, `Dismissible` for swipe-remove, `SliverAppBar` for hero backdrop
+
+## 2026-07-29 — Phase 5.4–5.6 Splash, Login, Home screens
+
+**Phase:** Phase 5 — UI & Integration  
+**Status:** Done
+
+### What changed
+- Created `splash_screen.dart` — fade-in logo, `checkAuth()`, 2s delay, `BlocListener` navigation
+- Created `login_screen.dart` — Google Sign-In card, loading spinner, error `SnackBar`
+- Created `home_screen.dart` — Staff Pick, trending list, popular grid, AppBar actions, logout flow
+- Updated `app.dart` — `home: SplashScreen()` (removed placeholder)
+- Added minimal `search_screen.dart`, `watchlist_screen.dart`, `detail_screen.dart` stubs for navigation
+- `WatchlistCubit` uses `_activeUserId` fallback from Firebase after sign-in
+
+### Notes
+- Search/Watchlist/Detail stubs will be fully built in Phases 5.7–5.9
+- Next: Phase 5.7 — Search screen implementation
+
 ## 2026-07-29 — Phase 5.1–5.3 theme, app entry, core widgets
 
 **Phase:** Phase 5 — UI & Integration  
