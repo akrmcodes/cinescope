@@ -458,20 +458,20 @@ npm start
 
 **4.6 RecommendationCubit (Bonus)**
 
-- [ ] Create `lib/backend/logic/recommendation_state.dart`
+- [x] Create `lib/backend/logic/recommendation_state.dart`
   - States: `RecommendationInitial`, `RecommendationLoaded(Map<String, dynamic> data)`, `RecommendationError`
-- [ ] Create `lib/backend/logic/recommendation_cubit.dart`
+- [x] Create `lib/backend/logic/recommendation_cubit.dart`
   - Constructor takes `BackendService`
   - `fetchRecommendation()` → call `getRecommendation()` → emit `RecommendationLoaded` or `RecommendationError`
 
 ### Phase 4 Validation Gate ✓
 
-- [ ] All 12 files compile (6 Cubits × 2 files: `_cubit.dart` + `_state.dart`)
-- [ ] Every state class extends `Equatable`
-- [ ] `AuthCubit` uses both `AuthService` and `PrefsService`
-- [ ] `WatchlistCubit` uses `WatchlistService` with Firestore
-- [ ] `SearchCubit` has debounce logic with `Timer`
-- [ ] No circular imports between layers
+- [x] All 12 files compile (6 Cubits × 2 files: `_cubit.dart` + `_state.dart`)
+- [x] Every state class extends `Equatable`
+- [x] `AuthCubit` uses both `AuthService` and `PrefsService`
+- [x] `WatchlistCubit` uses `WatchlistService` with Firestore
+- [x] `SearchCubit` has debounce logic with `Timer`
+- [x] No circular imports between layers
 
 ---
 
