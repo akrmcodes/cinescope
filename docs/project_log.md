@@ -5,6 +5,20 @@ Agents must append an entry after every completed task.
 
 ---
 
+## 2026-07-29 — flutter analyze: zero issues
+
+**Phase:** Phase 1 — Code hygiene  
+**Status:** Done
+
+### What changed
+- Replaced broken default `lib/main.dart` (corrupted `ColorScheme` / `MainAxisAlignment` references) with minimal valid `CineScopeApp` placeholder
+- Excluded `build/**` in `analysis_options.yaml` so Firebase `SourcePackages` artifacts are not analyzed
+- Removed obsolete `test/widget_test.dart` (counter demo; per roadmap Phase 1.1)
+
+### Notes
+- `flutter analyze` now reports **No issues found**
+- Full `main.dart` + Firebase init comes in Phase 5 (`lib/app/app.dart`)
+
 ## 2026-07-29 — Phase 1 complete (Firebase + validation gate)
 
 **Phase:** Phase 1 — Project Initialization  
