@@ -240,28 +240,28 @@ npm start
 
 **2.3 Deploy to Render (Free)**
 
-- [ ] Push the `server/` folder to a GitHub repository (can be the same repo or a new one)
-- [ ] Go to [render.com](https://render.com) → Sign up with GitHub
-- [ ] Click **New → Web Service**
-- [ ] Connect your GitHub repository
-- [ ] Set:
+- [x] Push the `server/` folder to a GitHub repository (can be the same repo or a new one)
+- [x] Go to [render.com](https://render.com) → Sign up with GitHub
+- [x] Click **New → Web Service**
+- [x] Connect your GitHub repository
+- [x] Set:
   - **Name:** `cinescope-backend`
   - **Root Directory:** `server` (if in a subfolder)
   - **Build Command:** `npm install`
   - **Start Command:** `npm start`
   - **Instance Type:** Free
-- [ ] Click **Deploy**
-- [ ] Wait ~2 minutes for deployment
-- [ ] Copy the live URL (e.g., `https://cinescope-backend.onrender.com`)
-- [ ] Test: Visit `https://cinescope-backend.onrender.com/api/recommendation` in browser
-- [ ] Add the backend URL to `api_constants.dart`:
-  - `backendBaseUrl = 'https://cinescope-backend.onrender.com'`
+- [x] Click **Deploy**
+- [x] Wait ~2 minutes for deployment
+- [x] Copy the live URL (e.g., `https://cinescope-backend.onrender.com`)
+- [x] Test: Visit `https://cinescope-backend.onrender.com/api/recommendation` in browser
+- [x] Add the backend URL to `api_constants.dart`:
+  - `backendBaseUrl = 'https://cinescope-backend-ya4b.onrender.com'`
 
 ### Phase 2 Validation Gate ✓
 
-- [ ] `https://YOUR-APP.onrender.com/api/recommendation` returns JSON in the browser
-- [ ] Backend URL is saved in `api_constants.dart`
-- [ ] **+3 Bonus marks are now secured**
+- [x] `https://cinescope-backend-ya4b.onrender.com/api/recommendation` returns JSON in the browser
+- [x] Backend URL is saved in `api_constants.dart`
+- [x] **+3 Bonus marks are now secured**
 
 > **Note:** Render free tier sleeps after 15 minutes of inactivity. First request after sleep takes ~30 seconds. This is fine for a demo — just open the URL before starting your defense.
 

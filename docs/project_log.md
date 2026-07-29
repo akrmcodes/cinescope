@@ -5,6 +5,20 @@ Agents must append an entry after every completed task.
 
 ---
 
+## 2026-07-29 — Phase 2 complete (Render deploy + validation gate)
+
+**Phase:** Phase 2 — Bonus Backend  
+**Status:** Done
+
+### What changed
+- Added `backendBaseUrl` to `lib/core/services/api_constants.dart` → `https://cinescope-backend-ya4b.onrender.com`
+- Verified live endpoints (HTTP 200): `/` status JSON and `/api/recommendation` with Inception data
+- Marked Phase 2.3 checklist and Phase 2 Validation Gate complete in `docs/roadmap.md`
+
+### Notes
+- Render free tier may sleep ~15 min; first request after sleep can take ~30s — open URL before defense
+- **+3 bonus marks secured.** Next: Phase 3 — data layer (models, ApiService, Auth, Watchlist, Prefs)
+
 ## 2026-07-29 — Phase 2.1 bonus backend files
 
 **Phase:** Phase 2 — Bonus Backend  

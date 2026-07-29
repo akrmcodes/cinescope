@@ -1,4 +1,4 @@
-/// TMDB API URLs and the developer API key used by [ApiService].
+/// TMDB API URLs, image paths, and the bonus backend base URL.
 class ApiConstants {
   ApiConstants._();
 
@@ -16,4 +16,8 @@ class ApiConstants {
 
   /// Backdrop image size segment (e.g. w780).
   static const String backdropSize = 'w780';
+
+  /// CineScope bonus backend on Render (Staff Pick recommendation).
+  static const String backendBaseUrl =
+      'https://cinescope-backend-ya4b.onrender.com';
 }
