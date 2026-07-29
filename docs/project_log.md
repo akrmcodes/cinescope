@@ -5,6 +5,21 @@ Agents must append an entry after every completed task.
 
 ---
 
+## 2026-07-29 — Phase 4.1 & 4.2 Auth and Watchlist Cubits
+
+**Phase:** Phase 4 — State Management  
+**Status:** Done
+
+### What changed
+- Created `auth_state.dart` + `auth_cubit.dart` — tri-state auth flow with `PrefsService` integration
+- Created `watchlist_state.dart` + `watchlist_cubit.dart` — Firestore load/add/remove + `isInWatchlist()`
+- Marked Phase 4.1 and 4.2 checklist items complete in `docs/roadmap.md`
+
+### Notes
+- `checkAuth()` requires both `currentUser` and `isLoggedIn` prefs to emit `Authenticated`
+- `loadWatchlist()` uses `.first` on the Firestore stream snapshot
+- Next: Phase 4.3–4.6 — Home, Search, Detail, Recommendation Cubits
+
 ## 2026-07-29 — Phase 3 complete (data layer + validation gate)
 
 **Phase:** Phase 3 — Data Layer  

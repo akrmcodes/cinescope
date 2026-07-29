@@ -408,9 +408,9 @@ npm start
 
 **4.1 AuthCubit**
 
-- [ ] Create `lib/features/auth/logic/auth_state.dart`
+- [x] Create `lib/features/auth/logic/auth_state.dart`
   - States: `AuthInitial`, `AuthLoading`, `Authenticated(User user)`, `Unauthenticated`, `AuthError(String message)`
-- [ ] Create `lib/features/auth/logic/auth_cubit.dart`
+- [x] Create `lib/features/auth/logic/auth_cubit.dart`
   - Constructor takes `AuthService` and `PrefsService`
   - `checkAuth()` → check `currentUser` + SharedPreferences → emit `Authenticated` or `Unauthenticated`
   - `signInWithGoogle()` → emit `AuthLoading` → call service → save `isLoggedIn=true` to SharedPreferences → emit `Authenticated` or `AuthError`
@@ -418,9 +418,9 @@ npm start
 
 **4.2 WatchlistCubit**
 
-- [ ] Create `lib/features/watchlist/logic/watchlist_state.dart`
+- [x] Create `lib/features/watchlist/logic/watchlist_state.dart`
   - States: `WatchlistInitial`, `WatchlistLoaded(List<Movie> movies)`, `WatchlistError(String message)`
-- [ ] Create `lib/features/watchlist/logic/watchlist_cubit.dart`
+- [x] Create `lib/features/watchlist/logic/watchlist_cubit.dart`
   - Constructor takes `WatchlistService` and the current `userId`
   - `loadWatchlist()` → fetch from Firestore → emit `WatchlistLoaded`
   - `addMovie(Movie movie)` → add to Firestore → reload list → emit `WatchlistLoaded`
