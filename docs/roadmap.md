@@ -118,22 +118,22 @@ dependencies:
 
 **1.5 Firebase Project & Configuration**
 
-- [ ] Go to [console.firebase.google.com](https://console.firebase.google.com/) → Create new project **CineScope**
-- [ ] Register an **Android** app with package name `com.cinescope.cinescope`
-- [ ] Download `google-services.json` → place in `android/app/`
-- [ ] Add the Google Services Gradle plugin per Firebase docs
-- [ ] Enable **Authentication → Sign-in method → Google**
-- [ ] Enable **Cloud Firestore** → Create database in **test mode** (we'll add rules later)
-- [ ] Install FlutterFire CLI:
+- [x] Go to [console.firebase.google.com](https://console.firebase.google.com/) → Create new project **CineScope**
+- [x] Register an **Android** app with package name `com.cinescope.cinescope`
+- [x] Download `google-services.json` → place in `android/app/`
+- [x] Add the Google Services Gradle plugin per Firebase docs
+- [x] Enable **Authentication → Sign-in method → Google**
+- [x] Enable **Cloud Firestore** → Create database in **test mode** (we'll add rules later)
+- [x] Install FlutterFire CLI:
   ```bash
   dart pub global activate flutterfire_cli
   flutterfire configure
   ```
-- [ ] Confirm `firebase_options.dart` was generated in `lib/`
+- [x] Confirm `firebase_options.dart` was generated in `lib/`
 
 **1.6 Firestore Security Rules**
 
-- [ ] In Firebase Console → Firestore → Rules, set:
+- [x] In Firebase Console → Firestore → Rules, set:
   ```
   rules_version = '2';
   service cloud.firestore {
@@ -147,14 +147,14 @@ dependencies:
 
 ### Phase 1 Validation Gate ✓
 
-- [ ] `flutter pub get` completes with zero errors
-- [ ] Full folder structure exists under `lib/`
-- [ ] `api_constants.dart` contains valid TMDB API key
-- [ ] `google-services.json` is in `android/app/`
-- [ ] `firebase_options.dart` was auto-generated
-- [ ] Google Sign-In is enabled in Firebase Console
-- [ ] Cloud Firestore is enabled in Firebase Console
-- [ ] Firestore security rules are deployed
+- [x] `flutter pub get` completes with zero errors
+- [x] Full folder structure exists under `lib/`
+- [x] `api_constants.dart` contains valid TMDB API key
+- [x] `google-services.json` is in `android/app/`
+- [x] `firebase_options.dart` was auto-generated
+- [x] Google Sign-In is enabled in Firebase Console
+- [x] Cloud Firestore is enabled in Firebase Console
+- [x] Firestore security rules are deployed
 
 ---
 

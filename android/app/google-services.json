@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "6284857339",
+    "project_id": "cinescope-f8860",
+    "storage_bucket": "cinescope-f8860.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:6284857339:android:dbe1c9d8cfc347d7e5855e",
+        "android_client_info": {
+          "package_name": "com.cinescope.cinescope"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "6284857339-vtivtjgm7b20icrjeg13l5m9u4ctedtd.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.cinescope.cinescope",
+            "certificate_hash": "50457e95ec90b7b26656bf643a42e12332c5892c"
+          }
+        },
+        {
+          "client_id": "6284857339-m980352b8lm11ot890oe57oq0ggaikmn.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAuCQrUxK8Lag5nL0d-hGbNIYrbCjSL9b4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "6284857339-m980352b8lm11ot890oe57oq0ggaikmn.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "6284857339-d064d71rh2nn8ljlds0ofjsck7oi9qlr.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.cinescope.cinescope"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

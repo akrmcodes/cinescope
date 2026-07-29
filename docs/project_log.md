@@ -5,6 +5,23 @@ Agents must append an entry after every completed task.
 
 ---
 
+## 2026-07-29 — Phase 1 complete (Firebase + validation gate)
+
+**Phase:** Phase 1 — Project Initialization  
+**Status:** Done
+
+### What changed
+- Verified `lib/firebase_options.dart` (Android) and `android/app/google-services.json` — package `com.cinescope.cinescope`, project `cinescope-f8860`
+- Confirmed Google Services Gradle plugin in `android/settings.gradle.kts` (v4.4.4) and `android/app/build.gradle.kts`
+- Marked Phase 1.5, 1.6, and Phase 1 Validation Gate items complete in `docs/roadmap.md`
+- `flutter pub get` and `dart analyze lib`: zero errors
+
+### Notes
+- `flutterfire configure` with all platforms failed on macOS (`xcodeproj` Ruby gem missing); **Android-only** via `flutterfire configure --platforms=android` succeeded — correct for this course target
+- Firestore rules deployed for `users/{userId}/watchlist/{movieId}` (auth + uid match)
+- Debug SHA-1 in Firebase matches `google-services.json` certificate hash
+- **Phase 1 gate passed.** Next: Phase 2 — Express bonus backend on Render
+
 ## 2026-07-29 — Phase 1.4 TMDB API constants
 
 **Phase:** Phase 1 — Project Initialization  
