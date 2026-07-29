@@ -5,6 +5,22 @@ Agents must append an entry after every completed task.
 
 ---
 
+## 2026-07-29 — Phase 3 complete (data layer + validation gate)
+
+**Phase:** Phase 3 — Data Layer  
+**Status:** Done
+
+### What changed
+- Created `lib/core/services/prefs_service.dart` — `isLoggedIn`, `isDarkMode`, `clear()`
+- Created `lib/features/movies/data/movie_repository.dart` — delegates 4 TMDB calls to `ApiService`
+- Created `lib/backend/data/backend_service.dart` — `GET /api/recommendation` with Inception fallback
+- Marked Phase 3.6–3.8 and Phase 3 Validation Gate complete in `docs/roadmap.md`
+- `flutter analyze` — zero issues across full data layer
+
+### Notes
+- Fallback recommendation matches `server/data.json` when Render is sleeping
+- **Phase 3 gate passed.** Next: Phase 4 — Cubits (Auth, Watchlist, Home, Search, Detail, Recommendation)
+
 ## 2026-07-29 — Phase 3.3–3.5 API, Auth, Watchlist services
 
 **Phase:** Phase 3 — Data Layer  

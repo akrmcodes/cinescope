@@ -362,39 +362,39 @@ npm start
 
 **3.6 SharedPreferences Helper**
 
-- [ ] Create `lib/core/services/prefs_service.dart`
-- [ ] Define class `PrefsService`
-- [ ] Implement `Future<void> setLoggedIn(bool value)` → saves `isLoggedIn` key
-- [ ] Implement `Future<bool> isLoggedIn()` → reads `isLoggedIn` key (default: `false`)
-- [ ] Implement `Future<void> setDarkMode(bool value)` → saves `isDarkMode` key
-- [ ] Implement `Future<bool> isDarkMode()` → reads `isDarkMode` key (default: `true`)
-- [ ] Implement `Future<void> clear()` → clears all stored preferences (used on sign-out)
+- [x] Create `lib/core/services/prefs_service.dart`
+- [x] Define class `PrefsService`
+- [x] Implement `Future<void> setLoggedIn(bool value)` → saves `isLoggedIn` key
+- [x] Implement `Future<bool> isLoggedIn()` → reads `isLoggedIn` key (default: `false`)
+- [x] Implement `Future<void> setDarkMode(bool value)` → saves `isDarkMode` key
+- [x] Implement `Future<bool> isDarkMode()` → reads `isDarkMode` key (default: `true`)
+- [x] Implement `Future<void> clear()` → clears all stored preferences (used on sign-out)
 
 **3.7 Movie Repository**
 
-- [ ] Create `lib/features/movies/data/movie_repository.dart`
-- [ ] Constructor takes `ApiService` as parameter
-- [ ] Delegates all 4 API calls to `ApiService`
+- [x] Create `lib/features/movies/data/movie_repository.dart`
+- [x] Constructor takes `ApiService` as parameter
+- [x] Delegates all 4 API calls to `ApiService`
 
 **3.8 Backend Service (Bonus)**
 
-- [ ] Create `lib/backend/data/backend_service.dart`
-- [ ] Create a `Dio` instance with `BaseOptions(baseUrl: ApiConstants.backendBaseUrl)`
-- [ ] Implement `Future<Map<String, dynamic>> getRecommendation()`:
+- [x] Create `lib/backend/data/backend_service.dart`
+- [x] Create a `Dio` instance with `BaseOptions(baseUrl: ApiConstants.backendBaseUrl)`
+- [x] Implement `Future<Map<String, dynamic>> getRecommendation()`:
   - `GET /api/recommendation`
   - Return `response.data['recommendation']`
   - Wrap in `try/catch` — if backend is sleeping, return a hardcoded fallback
 
 ### Phase 3 Validation Gate ✓
 
-- [ ] `Movie` and `MovieDetail` models compile with correct `fromJson()` factories
-- [ ] `ApiService` compiles with all 4 methods and correct return types
-- [ ] `AuthService` compiles with `signInWithGoogle()` and `signOut()`
-- [ ] `WatchlistService` compiles with add, remove, and get methods
-- [ ] `PrefsService` compiles with login status and theme preference methods
-- [ ] `MovieRepository` compiles and delegates to `ApiService`
-- [ ] `BackendService` compiles with `getRecommendation()`
-- [ ] No import errors across the data layer
+- [x] `Movie` and `MovieDetail` models compile with correct `fromJson()` factories
+- [x] `ApiService` compiles with all 4 methods and correct return types
+- [x] `AuthService` compiles with `signInWithGoogle()` and `signOut()`
+- [x] `WatchlistService` compiles with add, remove, and get methods
+- [x] `PrefsService` compiles with login status and theme preference methods
+- [x] `MovieRepository` compiles and delegates to `ApiService`
+- [x] `BackendService` compiles with `getRecommendation()`
+- [x] No import errors across the data layer
 
 ---
 
