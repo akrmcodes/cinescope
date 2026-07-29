@@ -5,6 +5,22 @@ Agents must append an entry after every completed task.
 
 ---
 
+## 2026-07-29 — Phase 3.3–3.5 API, Auth, Watchlist services
+
+**Phase:** Phase 3 — Data Layer  
+**Status:** Done
+
+### What changed
+- Created `lib/core/services/api_service.dart` — Dio + `api_key` interceptor, 4 TMDB endpoints
+- Created `lib/features/auth/data/auth_service.dart` — Google Sign-In + Firebase Auth (`signInWithGoogle`, `signOut`, `currentUser`)
+- Created `lib/features/watchlist/data/watchlist_service.dart` — Firestore watchlist add/remove/stream
+- Auth uses `google_sign_in` 7.x API (`initialize` + `authenticate`) per Firebase docs
+- Marked Phase 3.3, 3.4, 3.5 checklist items complete in `docs/roadmap.md`
+
+### Notes
+- `AuthService` maps roadmap’s `GoogleSignIn().signIn()` to `GoogleSignIn.instance.authenticate()` (v7 breaking change)
+- Next: Phase 3.6 — `PrefsService`, then 3.7 `MovieRepository`, 3.8 `BackendService`
+
 ## 2026-07-29 — Phase 3.1 & 3.2 movie models
 
 **Phase:** Phase 3 — Data Layer  

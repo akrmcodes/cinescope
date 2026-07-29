@@ -316,10 +316,10 @@ npm start
 
 **3.3 API Service (Dio)**
 
-- [ ] Create `lib/core/services/api_service.dart`
-- [ ] Create a `Dio` instance with `BaseOptions(baseUrl: ApiConstants.baseUrl)`
-- [ ] Add an interceptor that appends `api_key` query parameter to every request
-- [ ] Implement 4 methods (one per required endpoint):
+- [x] Create `lib/core/services/api_service.dart`
+- [x] Create a `Dio` instance with `BaseOptions(baseUrl: ApiConstants.baseUrl)`
+- [x] Add an interceptor that appends `api_key` query parameter to every request
+- [x] Implement 4 methods (one per required endpoint):
 
 | Method | HTTP Call | Returns |
 |---|---|---|
@@ -328,35 +328,35 @@ npm start
 | `searchMovies(String query)` | `GET /search/movie?query=` | `Future<List<Movie>>` |
 | `getMovieDetail(int id)` | `GET /movie/{id}` | `Future<MovieDetail>` |
 
-- [ ] Each method: parse `response.data['results']` (or `response.data` for detail), map through `Movie.fromJson()` or `MovieDetail.fromJson()`
-- [ ] Add `try/catch` with `DioException` handling in every method
+- [x] Each method: parse `response.data['results']` (or `response.data` for detail), map through `Movie.fromJson()` or `MovieDetail.fromJson()`
+- [x] Add `try/catch` with `DioException` handling in every method
 
 **3.4 Auth Service (Firebase)**
 
-- [ ] Create `lib/features/auth/data/auth_service.dart`
-- [ ] Define class `AuthService`
-- [ ] Implement `Future<User?> signInWithGoogle()`:
+- [x] Create `lib/features/auth/data/auth_service.dart`
+- [x] Define class `AuthService`
+- [x] Implement `Future<User?> signInWithGoogle()`:
   - Trigger `GoogleSignIn().signIn()`
   - Get `GoogleSignInAuthentication`
   - Create `OAuthCredential`
   - Call `FirebaseAuth.instance.signInWithCredential(credential)`
   - Return the `User`
-- [ ] Implement `Future<void> signOut()`:
+- [x] Implement `Future<void> signOut()`:
   - Call `GoogleSignIn().signOut()`
   - Call `FirebaseAuth.instance.signOut()`
-- [ ] Implement `User? get currentUser` → returns `FirebaseAuth.instance.currentUser`
+- [x] Implement `User? get currentUser` → returns `FirebaseAuth.instance.currentUser`
 
 **3.5 Watchlist Service (Firestore)**
 
-- [ ] Create `lib/features/watchlist/data/watchlist_service.dart`
-- [ ] Define class `WatchlistService`
-- [ ] Reference: `FirebaseFirestore.instance.collection('users').doc(userId).collection('watchlist')`
-- [ ] Implement `Future<void> addMovie(String userId, Movie movie)`:
+- [x] Create `lib/features/watchlist/data/watchlist_service.dart`
+- [x] Define class `WatchlistService`
+- [x] Reference: `FirebaseFirestore.instance.collection('users').doc(userId).collection('watchlist')`
+- [x] Implement `Future<void> addMovie(String userId, Movie movie)`:
   - Call `.doc(movie.id.toString()).set(movie.toJson())`
   - Add `addedAt: FieldValue.serverTimestamp()` to the data
-- [ ] Implement `Future<void> removeMovie(String userId, int movieId)`:
+- [x] Implement `Future<void> removeMovie(String userId, int movieId)`:
   - Call `.doc(movieId.toString()).delete()`
-- [ ] Implement `Stream<List<Movie>> getWatchlist(String userId)`:
+- [x] Implement `Stream<List<Movie>> getWatchlist(String userId)`:
   - Return `.snapshots().map(...)` → parse each doc to `Movie.fromJson()`
   - OR use `Future<List<Movie>> getWatchlist(...)` with `.get()` if simpler
 
