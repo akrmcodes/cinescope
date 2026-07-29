@@ -429,17 +429,17 @@ npm start
 
 **4.3 HomeCubit**
 
-- [ ] Create `lib/features/movies/logic/home/home_state.dart`
+- [x] Create `lib/features/movies/logic/home/home_state.dart`
   - States: `HomeInitial`, `HomeLoading`, `HomeLoaded(List<Movie> trending, List<Movie> popular)`, `HomeError(String message)`
-- [ ] Create `lib/features/movies/logic/home/home_cubit.dart`
+- [x] Create `lib/features/movies/logic/home/home_cubit.dart`
   - Constructor takes `MovieRepository`
   - `fetchHomeData()` → emit `HomeLoading` → call `getTrending()` and `getPopular()` → emit `HomeLoaded`
 
 **4.4 SearchCubit**
 
-- [ ] Create `lib/features/movies/logic/search/search_state.dart`
+- [x] Create `lib/features/movies/logic/search/search_state.dart`
   - States: `SearchInitial`, `SearchLoading`, `SearchLoaded(List<Movie> results)`, `SearchEmpty`, `SearchError(String message)`
-- [ ] Create `lib/features/movies/logic/search/search_cubit.dart`
+- [x] Create `lib/features/movies/logic/search/search_cubit.dart`
   - Constructor takes `MovieRepository`
   - Declare `Timer? _debounceTimer`
   - `search(String query)`:
@@ -450,9 +450,9 @@ npm start
 
 **4.5 DetailCubit**
 
-- [ ] Create `lib/features/movies/logic/detail/detail_state.dart`
+- [x] Create `lib/features/movies/logic/detail/detail_state.dart`
   - States: `DetailInitial`, `DetailLoading`, `DetailLoaded(MovieDetail detail)`, `DetailError(String message)`
-- [ ] Create `lib/features/movies/logic/detail/detail_cubit.dart`
+- [x] Create `lib/features/movies/logic/detail/detail_cubit.dart`
   - Constructor takes `MovieRepository`
   - `fetchDetail(int id)` → emit `DetailLoading` → call `getMovieDetail(id)` → emit `DetailLoaded` or `DetailError`
 

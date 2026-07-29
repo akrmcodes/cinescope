@@ -5,6 +5,21 @@ Agents must append an entry after every completed task.
 
 ---
 
+## 2026-07-29 — Phase 4.3–4.5 Home, Search, Detail Cubits
+
+**Phase:** Phase 4 — State Management  
+**Status:** Done
+
+### What changed
+- Created `home_state.dart` + `home_cubit.dart` — parallel `getTrending()` + `getPopular()` → `HomeLoaded`
+- Created `search_state.dart` + `search_cubit.dart` — 500ms debounce, `SearchEmpty` when no results
+- Created `detail_state.dart` + `detail_cubit.dart` — `fetchDetail(id)` → `DetailLoaded` / `DetailError`
+- Marked Phase 4.3, 4.4, 4.5 checklist items complete in `docs/roadmap.md`
+
+### Notes
+- `SearchCubit.close()` cancels the debounce timer to prevent leaks
+- Next: Phase 4.6 — `RecommendationCubit` (bonus), then Phase 4 validation gate
+
 ## 2026-07-29 — Phase 4.1 & 4.2 Auth and Watchlist Cubits
 
 **Phase:** Phase 4 — State Management  
