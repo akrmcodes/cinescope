@@ -485,31 +485,31 @@ npm start
 
 **5.1 Theme Configuration**
 
-- [ ] Create `lib/app/theme.dart`
-- [ ] Define `ThemeData` with `Brightness.dark`
-- [ ] Set colors: Primary = Amber `#F5A623`, Background = Charcoal `#121212`, Surface = Dark Gray `#1E1E1E`
-- [ ] Set text colors: Primary = `#F5F5F5`, Secondary = `#9E9E9E`
+- [x] Create `lib/app/theme.dart`
+- [x] Define `ThemeData` with `Brightness.dark`
+- [x] Set colors: Primary = Amber `#F5A623`, Background = Charcoal `#121212`, Surface = Dark Gray `#1E1E1E`
+- [x] Set text colors: Primary = `#F5F5F5`, Secondary = `#9E9E9E`
 
 **5.2 App Entry Point**
 
-- [ ] Create `lib/app/app.dart`
+- [x] Create `lib/app/app.dart`
   - `MultiBlocProvider` providing all Cubits
   - `MaterialApp` with theme and home screen
   - Navigation using `Navigator.push` / `Navigator.pushNamed` (simple approach)
-- [ ] Create `lib/main.dart`
+- [x] Create `lib/main.dart`
   - `WidgetsFlutterBinding.ensureInitialized()`
   - `await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform)`
   - `runApp(const CineScopeApp())`
 
 **5.3 Reusable Widgets**
 
-- [ ] Create `lib/core/widgets/movie_card.dart`:
+- [x] Create `lib/core/widgets/movie_card.dart`:
   - `GestureDetector` + `ClipRRect` + `CachedNetworkImage`
   - Shows poster, title overlay, rating badge
   - `onTap` callback for navigation
-- [ ] Create `lib/core/widgets/loading_indicator.dart`:
+- [x] Create `lib/core/widgets/loading_indicator.dart`:
   - `Center` + `CircularProgressIndicator`
-- [ ] Create `lib/core/widgets/error_view.dart`:
+- [x] Create `lib/core/widgets/error_view.dart`:
   - `Center` + `Column`: error icon, message text, Retry button
   - Accepts `String message` and `VoidCallback onRetry`
 

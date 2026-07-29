@@ -5,6 +5,23 @@ Agents must append an entry after every completed task.
 
 ---
 
+## 2026-07-29 — Phase 5.1–5.3 theme, app entry, core widgets
+
+**Phase:** Phase 5 — UI & Integration  
+**Status:** Done
+
+### What changed
+- Created `lib/app/theme.dart` — dark theme with Amber `#F5A623`, charcoal `#121212`, surface `#1E1E1E`
+- Created `lib/app/app.dart` — `MultiBlocProvider` (all 6 Cubits) + `MaterialApp` + `cineScopeTheme`
+- Updated `lib/main.dart` — Firebase init + `runApp(const CineScopeApp())`
+- Created `movie_card.dart`, `loading_indicator.dart`, `error_view.dart` in `lib/core/widgets/`
+- Marked Phase 5.1–5.3 checklist items complete in `docs/roadmap.md`
+
+### Notes
+- Temporary `_AppHomePlaceholder` in `app.dart` until Splash screen (Phase 5.4)
+- `WatchlistCubit` uses `FirebaseAuth.instance.currentUser?.uid` at app start
+- Next: Phase 5.4 — Splash screen + auth navigation
+
 ## 2026-07-29 — Phase 4.6 RecommendationCubit + validation gate
 
 **Phase:** Phase 4 — State Management  

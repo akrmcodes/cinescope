@@ -1,23 +1,12 @@
+import 'package:cinescope/app/app.dart';
+import 'package:cinescope/firebase_options.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 
-/// App entry point. Replaced by full Firebase + [CineScopeApp] setup in Phase 5.
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
   runApp(const CineScopeApp());
-}
-
-/// Minimal placeholder until `lib/app/app.dart` is implemented.
-class CineScopeApp extends StatelessWidget {
-  const CineScopeApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const MaterialApp(
-      title: 'CineScope',
-      home: Scaffold(
-        body: Center(
-          child: Text('CineScope'),
-        ),
-      ),
-    );
-  }
 }
