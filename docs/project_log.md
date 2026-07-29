@@ -5,6 +5,21 @@ Agents must append an entry after every completed task.
 
 ---
 
+## 2026-07-29 — Phase 2.1 bonus backend files
+
+**Phase:** Phase 2 — Bonus Backend  
+**Status:** Done
+
+### What changed
+- Created `server/package.json` — Express 4.x, `npm start` → `node index.js`
+- Created `server/data.json` — static Inception staff-pick recommendation
+- Created `server/index.js` — `GET /` status JSON, `GET /api/recommendation` returns `data.json`
+- Ran `npm install` (0 vulnerabilities); local smoke test passed both endpoints
+- Marked Phase 2.1 checklist items complete in `docs/roadmap.md`
+
+### Notes
+- Next: Phase 2.3 — deploy `server/` to Render and add `backendBaseUrl` to `api_constants.dart`
+
 ## 2026-07-29 — flutter analyze: zero issues
 
 **Phase:** Phase 1 — Code hygiene  

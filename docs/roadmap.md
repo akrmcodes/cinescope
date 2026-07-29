@@ -177,7 +177,7 @@ server/
 └── data.json
 ```
 
-- [ ] Create `server/package.json`:
+- [x] Create `server/package.json`:
 
 ```json
 {
@@ -193,7 +193,7 @@ server/
 }
 ```
 
-- [ ] Create `server/data.json`:
+- [x] Create `server/data.json`:
 
 ```json
 {
@@ -207,7 +207,7 @@ server/
 }
 ```
 
-- [ ] Create `server/index.js`:
+- [x] Create `server/index.js`:
 
 ```javascript
 const express = require('express');
