@@ -5,14 +5,13 @@ import 'package:cinescope/core/services/api_constants.dart';
 import 'package:cinescope/core/widgets/error_view.dart';
 import 'package:cinescope/core/widgets/loading_indicator.dart';
 import 'package:cinescope/core/widgets/movie_card.dart';
-import 'package:cinescope/features/movies/data/models/movie.dart';
 import 'package:cinescope/features/movies/logic/home/home_cubit.dart';
 import 'package:cinescope/features/movies/logic/home/home_state.dart';
 import 'package:cinescope/features/movies/presentation/detail_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-/// Home tab body — trending, popular movies, and Staff Pick.
+/// Home tab — trending, popular movies, and Staff Pick.
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -49,98 +48,69 @@ class _HomeScreenState extends State<HomeScreen> {
           );
         }
         if (state is HomeLoaded) {
-          return _HomeContent(
-            trending: state.trending,
-            popular: state.popular,
-            onMovieTap: _openDetail,
+          return ListView(
+            padding: const EdgeInsets.only(bottom: 16),
+            children: [
+              const _StaffPickSection(),
+              const Padding(
+                padding: EdgeInsets.all(16),
+                child: Text(
+                  'Trending This Week',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                ),
+              ),
+              SizedBox(
+                height: 220,
+                child: ListView.builder(
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  itemCount: state.trending.length,
+                  itemBuilder: (context, index) {
+                    final movie = state.trending[index];
+                    return Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 4),
+                      child: SizedBox(
+                        width: 130,
+                        child: MovieCard(
+                          movie: movie,
+                          onTap: () => _openDetail(movie.id),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+              const Padding(
+                padding: EdgeInsets.all(16),
+                child: Text(
+                  'Popular Movies',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                ),
+              ),
+              GridView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  childAspectRatio: 0.65,
+                  crossAxisSpacing: 8,
+                  mainAxisSpacing: 8,
+                ),
+                itemCount: state.popular.length,
+                itemBuilder: (context, index) {
+                  final movie = state.popular[index];
+                  return MovieCard(
+                    movie: movie,
+                    onTap: () => _openDetail(movie.id),
+                  );
+                },
+              ),
+            ],
           );
         }
         return const SizedBox.shrink();
       },
-    );
-  }
-}
-
-class _HomeContent extends StatelessWidget {
-  const _HomeContent({
-    required this.trending,
-    required this.popular,
-    required this.onMovieTap,
-  });
-
-  final List<Movie> trending;
-  final List<Movie> popular;
-  final void Function(int movieId) onMovieTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return CustomScrollView(
-      slivers: [
-        const SliverToBoxAdapter(child: _StaffPickSection()),
-        const SliverToBoxAdapter(
-          child: Padding(
-            padding: EdgeInsets.fromLTRB(16, 16, 16, 8),
-            child: Text(
-              'Trending This Week',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-            ),
-          ),
-        ),
-        SliverToBoxAdapter(
-          child: SizedBox(
-            height: 220,
-            child: ListView.builder(
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              itemCount: trending.length,
-              itemBuilder: (context, index) {
-                final movie = trending[index];
-                return Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 4),
-                  child: SizedBox(
-                    width: 130,
-                    child: MovieCard(
-                      movie: movie,
-                      onTap: () => onMovieTap(movie.id),
-                    ),
-                  ),
-                );
-              },
-            ),
-          ),
-        ),
-        const SliverToBoxAdapter(
-          child: Padding(
-            padding: EdgeInsets.fromLTRB(16, 24, 16, 8),
-            child: Text(
-              'Popular Movies',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-            ),
-          ),
-        ),
-        SliverPadding(
-          padding: const EdgeInsets.symmetric(horizontal: 12),
-          sliver: SliverGrid(
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              childAspectRatio: 0.65,
-              crossAxisSpacing: 8,
-              mainAxisSpacing: 8,
-            ),
-            delegate: SliverChildBuilderDelegate(
-              (context, index) {
-                final movie = popular[index];
-                return MovieCard(
-                  movie: movie,
-                  onTap: () => onMovieTap(movie.id),
-                );
-              },
-              childCount: popular.length,
-            ),
-          ),
-        ),
-        const SliverToBoxAdapter(child: SizedBox(height: 16)),
-      ],
     );
   }
 }
@@ -161,7 +131,6 @@ class _StaffPickSection extends StatelessWidget {
         final title = data['title'] as String? ?? '';
         final reason = data['reason'] as String? ?? '';
         final posterPath = data['posterPath'] as String? ?? '';
-
         final posterUrl =
             '${ApiConstants.imageBase}${ApiConstants.posterSize}$posterPath';
 

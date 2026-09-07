@@ -27,34 +27,13 @@ class SettingsScreen extends StatelessWidget {
             state is SettingsLoaded ? state.isDarkMode : true;
 
         return ListView(
-          padding: const EdgeInsets.symmetric(vertical: 8),
           children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
-              child: Text(
-                'Appearance',
-                style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                      color: Theme.of(context).colorScheme.primary,
-                    ),
-              ),
-            ),
             SwitchListTile(
               title: const Text('Dark mode'),
-              subtitle: const Text('Toggle between dark and light theme'),
               value: isDarkMode,
               onChanged: (value) {
                 context.read<SettingsCubit>().setDarkMode(value);
               },
-            ),
-            const Divider(height: 24),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
-              child: Text(
-                'Account',
-                style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                      color: Theme.of(context).colorScheme.primary,
-                    ),
-              ),
             ),
             ListTile(
               leading: const Icon(Icons.logout),

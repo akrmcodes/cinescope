@@ -22,25 +22,11 @@ class BrowseCubit extends Cubit<BrowseState> {
   String _selectedGenre = 'All';
   String _sortBy = 'Popular';
 
-  /// Fetches popular + trending movies, then applies current filter/sort.
+  /// Fetches popular movies, then applies current filter/sort.
   Future<void> loadBrowseData() async {
     emit(const BrowseLoading());
     try {
-      final results = await Future.wait([
-        _repository.getPopular(),
-        _repository.getTrending(),
-      ]);
-
-      final seen = <int>{};
-      _allMovies = [];
-      for (final list in results) {
-        for (final movie in list) {
-          if (seen.add(movie.id)) {
-            _allMovies.add(movie);
-          }
-        }
-      }
-
+      _allMovies = await _repository.getPopular();
       emit(_buildLoaded());
     } catch (e) {
       emit(BrowseError(e.toString()));

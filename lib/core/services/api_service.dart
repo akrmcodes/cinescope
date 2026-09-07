@@ -23,56 +23,40 @@ class ApiService {
 
   /// Trending movies this week.
   Future<List<Movie>> getTrending() async {
-    try {
-      final response = await _dio.get('/trending/movie/week');
-      final results = response.data['results'] as List;
-      return results
-          .map((json) => Movie.fromJson(json as Map<String, dynamic>))
-          .toList();
-    } on DioException {
-      rethrow;
-    }
+    final response = await _dio.get('/trending/movie/week');
+    final results = response.data['results'] as List;
+    return results
+        .map((json) => Movie.fromJson(json as Map<String, dynamic>))
+        .toList();
   }
 
   /// Popular movies (paginated).
   Future<List<Movie>> getPopular({int page = 1}) async {
-    try {
-      final response = await _dio.get(
-        '/movie/popular',
-        queryParameters: {'page': page},
-      );
-      final results = response.data['results'] as List;
-      return results
-          .map((json) => Movie.fromJson(json as Map<String, dynamic>))
-          .toList();
-    } on DioException {
-      rethrow;
-    }
+    final response = await _dio.get(
+      '/movie/popular',
+      queryParameters: {'page': page},
+    );
+    final results = response.data['results'] as List;
+    return results
+        .map((json) => Movie.fromJson(json as Map<String, dynamic>))
+        .toList();
   }
 
   /// Search movies by title query.
   Future<List<Movie>> searchMovies(String query) async {
-    try {
-      final response = await _dio.get(
-        '/search/movie',
-        queryParameters: {'query': query},
-      );
-      final results = response.data['results'] as List;
-      return results
-          .map((json) => Movie.fromJson(json as Map<String, dynamic>))
-          .toList();
-    } on DioException {
-      rethrow;
-    }
+    final response = await _dio.get(
+      '/search/movie',
+      queryParameters: {'query': query},
+    );
+    final results = response.data['results'] as List;
+    return results
+        .map((json) => Movie.fromJson(json as Map<String, dynamic>))
+        .toList();
   }
 
   /// Full details for a single movie.
   Future<MovieDetail> getMovieDetail(int id) async {
-    try {
-      final response = await _dio.get('/movie/$id');
-      return MovieDetail.fromJson(response.data as Map<String, dynamic>);
-    } on DioException {
-      rethrow;
-    }
+    final response = await _dio.get('/movie/$id');
+    return MovieDetail.fromJson(response.data as Map<String, dynamic>);
   }
 }

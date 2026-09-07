@@ -29,9 +29,9 @@ class PrefsService {
     return prefs.getBool(_darkModeKey) ?? true;
   }
 
-  /// Clears all stored preferences (used on sign-out).
+  /// Clears login status (theme preference is kept).
   Future<void> clear() async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.clear();
+    await prefs.setBool(_loggedInKey, false);
   }
 }

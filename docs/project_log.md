@@ -5,6 +5,27 @@ Agents must append an entry after every completed task.
 
 ---
 
+## 2026-09-07 — Student-friendly code simplification
+
+**Phase:** Phase 7 — Polish for defense  
+**Status:** Done
+
+### What changed
+- **Detail:** flattened to one `State`; AppBar icons only (check = Watched, bookmark = Watchlist); removed FABs and callback props
+- **Home:** replaced `CustomScrollView`/slivers with `ListView` + `GridView` (`shrinkWrap`)
+- **MainShell:** `BottomNavigationBar` + `_screens[index]` instead of `IndexedStack`/`NavigationBar`
+- **Watchlist:** `ListTile` + poster + ⋮ menu (same layout as Watched); removed `Dismissible` swipe
+- **Splash:** one 2-second delay + `BlocListener`; removed fade animation
+- **BrowseCubit:** loads popular only (no `Future.wait`/dedupe)
+- **ApiService:** removed empty try/rethrow blocks
+- **BackendService:** removed hardcoded fallback (Staff Pick hides on error)
+- **PrefsService.clear:** clears login only (keeps theme preference)
+- Simplified Search, Settings, and Watched empty states
+- `flutter analyze` — zero issues
+
+### Notes
+- All features still work; code is easier for students to explain in defense
+
 ## 2026-09-07 — Browse genre filters wired
 
 **Phase:** Phase 7B — Logic Wiring  

@@ -1,6 +1,7 @@
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:cinescope/core/services/api_constants.dart';
 import 'package:cinescope/core/widgets/error_view.dart';
 import 'package:cinescope/core/widgets/loading_indicator.dart';
-import 'package:cinescope/core/widgets/movie_card.dart';
 import 'package:cinescope/features/movies/data/models/movie.dart';
 import 'package:cinescope/features/movies/presentation/detail_screen.dart';
 import 'package:cinescope/features/watched/logic/watched_cubit.dart';
@@ -9,7 +10,7 @@ import 'package:cinescope/features/watchlist/logic/watchlist_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-/// Watchlist tab — saved movies with overflow menu and swipe-to-remove.
+/// Watchlist tab — saved movies with overflow menu.
 class WatchlistScreen extends StatefulWidget {
   const WatchlistScreen({super.key});
 
@@ -31,6 +32,11 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
     );
   }
 
+  String _year(String releaseDate) {
+    if (releaseDate.length >= 4) return releaseDate.substring(0, 4);
+    return releaseDate;
+  }
+
   void _removeMovie(Movie movie) {
     context.read<WatchlistCubit>().removeMovie(movie.id);
     ScaffoldMessenger.of(context).showSnackBar(
@@ -46,7 +52,7 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
     );
   }
 
-  void _handleMenuAction(String action, Movie movie) {
+  void _handleMenu(String action, Movie movie) {
     switch (action) {
       case 'details':
         _openDetail(movie.id);
@@ -74,55 +80,58 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
           if (state.movies.isEmpty) {
             return const Center(child: Text('Your watchlist is empty'));
           }
+
           return ListView.builder(
             padding: const EdgeInsets.all(12),
             itemCount: state.movies.length,
             itemBuilder: (context, index) {
               final movie = state.movies[index];
-              return Dismissible(
-                key: ValueKey(movie.id),
-                direction: DismissDirection.endToStart,
-                background: Container(
-                  alignment: Alignment.centerRight,
-                  padding: const EdgeInsets.only(right: 20),
-                  color: Colors.red.shade800,
-                  child: const Icon(Icons.delete, color: Colors.white),
-                ),
-                onDismissed: (_) => _removeMovie(movie),
-                child: Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(
-                        child: SizedBox(
-                          height: 160,
-                          child: MovieCard(
-                            movie: movie,
-                            onTap: () => _openDetail(movie.id),
-                          ),
-                        ),
+              final posterUrl =
+                  '${ApiConstants.imageBase}${ApiConstants.posterSize}${movie.posterPath}';
+
+              return Card(
+                margin: const EdgeInsets.only(bottom: 8),
+                child: ListTile(
+                  contentPadding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                  leading: ClipRRect(
+                    borderRadius: BorderRadius.circular(6),
+                    child: CachedNetworkImage(
+                      imageUrl: posterUrl,
+                      width: 50,
+                      height: 75,
+                      fit: BoxFit.cover,
+                      errorWidget: (_, _, _) => const SizedBox(
+                        width: 50,
+                        height: 75,
+                        child: Icon(Icons.movie),
                       ),
-                      PopupMenuButton<String>(
-                        onSelected: (value) => _handleMenuAction(value, movie),
-                        itemBuilder: (_) => const [
-                          PopupMenuItem(
-                            value: 'details',
-                            child: Text('View Details'),
-                          ),
-                          PopupMenuItem(
-                            value: 'remove',
-                            child: Text('Remove from Watchlist'),
-                          ),
-                          PopupMenuItem(
-                            value: 'watched',
-                            child: Text('Mark as Watched'),
-                          ),
-                        ],
-                        icon: const Icon(Icons.more_vert),
+                    ),
+                  ),
+                  title: Text(
+                    movie.title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  subtitle: Text(_year(movie.releaseDate)),
+                  trailing: PopupMenuButton<String>(
+                    onSelected: (value) => _handleMenu(value, movie),
+                    itemBuilder: (_) => const [
+                      PopupMenuItem(
+                        value: 'details',
+                        child: Text('View Details'),
+                      ),
+                      PopupMenuItem(
+                        value: 'remove',
+                        child: Text('Remove from Watchlist'),
+                      ),
+                      PopupMenuItem(
+                        value: 'watched',
+                        child: Text('Mark as Watched'),
                       ),
                     ],
                   ),
+                  onTap: () => _openDetail(movie.id),
                 ),
               );
             },

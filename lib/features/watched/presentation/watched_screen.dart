@@ -31,7 +31,7 @@ class _WatchedScreenState extends State<WatchedScreen> {
     );
   }
 
-  String _yearFromDate(String releaseDate) {
+  String _year(String releaseDate) {
     if (releaseDate.length >= 4) return releaseDate.substring(0, 4);
     return releaseDate;
   }
@@ -58,35 +58,8 @@ class _WatchedScreenState extends State<WatchedScreen> {
         }
         if (state is WatchedLoaded) {
           if (state.movies.isEmpty) {
-            return Center(
-              child: Padding(
-                padding: const EdgeInsets.all(32),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(
-                      Icons.check_circle_outline,
-                      size: 64,
-                      color: Theme.of(context)
-                          .colorScheme
-                          .primary
-                          .withValues(alpha: 0.6),
-                    ),
-                    const SizedBox(height: 16),
-                    const Text(
-                      'No watched movies yet',
-                      style:
-                          TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      'Tap the check icon on a movie detail page',
-                      style: Theme.of(context).textTheme.bodySmall,
-                      textAlign: TextAlign.center,
-                    ),
-                  ],
-                ),
-              ),
+            return const Center(
+              child: Text('No watched movies yet'),
             );
           }
 
@@ -122,7 +95,7 @@ class _WatchedScreenState extends State<WatchedScreen> {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
-                  subtitle: Text(_yearFromDate(movie.releaseDate)),
+                  subtitle: Text(_year(movie.releaseDate)),
                   trailing: PopupMenuButton<String>(
                     onSelected: (value) {
                       if (value == 'remove') _removeMovie(movie);

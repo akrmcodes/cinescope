@@ -6,7 +6,7 @@ import 'package:cinescope/features/watched/presentation/watched_screen.dart';
 import 'package:cinescope/features/watchlist/presentation/watchlist_screen.dart';
 import 'package:flutter/material.dart';
 
-/// Root shell after login — 5-tab bottom navigation with persistent tab state.
+/// Root shell after login — 5-tab bottom navigation.
 class MainShell extends StatefulWidget {
   const MainShell({super.key});
 
@@ -23,6 +23,14 @@ class _MainShellState extends State<MainShell> {
     'My Watchlist',
     'Watched',
     'Settings',
+  ];
+
+  static const _screens = [
+    HomeScreen(),
+    BrowseScreen(),
+    WatchlistScreen(),
+    WatchedScreen(),
+    SettingsScreen(),
   ];
 
   @override
@@ -43,43 +51,24 @@ class _MainShellState extends State<MainShell> {
             ),
         ],
       ),
-      body: IndexedStack(
-        index: _currentIndex,
-        children: const [
-          HomeScreen(),
-          BrowseScreen(),
-          WatchlistScreen(),
-          WatchedScreen(),
-          SettingsScreen(),
-        ],
-      ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _currentIndex,
-        onDestinationSelected: (index) => setState(() => _currentIndex = index),
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.home_outlined),
-            selectedIcon: Icon(Icons.home),
-            label: 'Home',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.explore_outlined),
-            selectedIcon: Icon(Icons.explore),
-            label: 'Browse',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.bookmark_outline),
-            selectedIcon: Icon(Icons.bookmark),
+      body: _screens[_currentIndex],
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _currentIndex,
+        onTap: (index) => setState(() => _currentIndex = index),
+        type: BottomNavigationBarType.fixed,
+        items: const [
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+          BottomNavigationBarItem(icon: Icon(Icons.explore), label: 'Browse'),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.bookmark),
             label: 'Watchlist',
           ),
-          NavigationDestination(
-            icon: Icon(Icons.check_circle_outline),
-            selectedIcon: Icon(Icons.check_circle),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.check_circle),
             label: 'Watched',
           ),
-          NavigationDestination(
-            icon: Icon(Icons.settings_outlined),
-            selectedIcon: Icon(Icons.settings),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.settings),
             label: 'Settings',
           ),
         ],

@@ -7,21 +7,9 @@ class BackendService {
 
   final Dio _dio;
 
-  static const Map<String, dynamic> _fallbackRecommendation = {
-    'title': 'Inception',
-    'reason': 'A mind-bending masterpiece by Christopher Nolan.',
-    'movieId': 27205,
-    'posterPath': '/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg',
-    'rating': 8.4,
-  };
-
-  /// Returns the recommendation map, or a hardcoded fallback if the backend fails.
+  /// Returns the recommendation map from the backend.
   Future<Map<String, dynamic>> getRecommendation() async {
-    try {
-      final response = await _dio.get('/api/recommendation');
-      return response.data['recommendation'] as Map<String, dynamic>;
-    } catch (_) {
-      return _fallbackRecommendation;
-    }
+    final response = await _dio.get('/api/recommendation');
+    return response.data['recommendation'] as Map<String, dynamic>;
   }
 }
