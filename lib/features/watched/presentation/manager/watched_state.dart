@@ -1,7 +1,6 @@
 import 'package:cinescope/features/movies/data/models/movie.dart';
 import 'package:equatable/equatable.dart';
 
-/// States for [WatchedCubit].
 sealed class WatchedState extends Equatable {
   const WatchedState();
 
@@ -9,12 +8,10 @@ sealed class WatchedState extends Equatable {
   List<Object?> get props => [];
 }
 
-/// Before watched movies are loaded.
 class WatchedInitial extends WatchedState {
   const WatchedInitial();
 }
 
-/// Watched movies loaded from SharedPreferences.
 class WatchedLoaded extends WatchedState {
   const WatchedLoaded(this.movies);
 
@@ -24,7 +21,6 @@ class WatchedLoaded extends WatchedState {
   List<Object?> get props => [movies];
 }
 
-/// Failed to load or update watched movies.
 class WatchedError extends WatchedState {
   const WatchedError(this.message);
 

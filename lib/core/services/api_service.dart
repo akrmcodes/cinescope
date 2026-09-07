@@ -3,7 +3,6 @@ import 'package:cinescope/features/movies/data/models/movie.dart';
 import 'package:cinescope/features/movies/data/models/movie_detail.dart';
 import 'package:dio/dio.dart';
 
-/// HTTP client for all TMDB API calls.
 class ApiService {
   ApiService() : _dio = Dio(BaseOptions(baseUrl: ApiConstants.baseUrl)) {
     _dio.interceptors.add(
@@ -21,7 +20,6 @@ class ApiService {
 
   final Dio _dio;
 
-  /// Trending movies this week.
   Future<List<Movie>> getTrending() async {
     final response = await _dio.get('/trending/movie/week');
     final results = response.data['results'] as List;
@@ -30,7 +28,6 @@ class ApiService {
         .toList();
   }
 
-  /// Popular movies (paginated).
   Future<List<Movie>> getPopular({int page = 1}) async {
     final response = await _dio.get(
       '/movie/popular',
@@ -42,7 +39,6 @@ class ApiService {
         .toList();
   }
 
-  /// Search movies by title query.
   Future<List<Movie>> searchMovies(String query) async {
     final response = await _dio.get(
       '/search/movie',
@@ -54,7 +50,6 @@ class ApiService {
         .toList();
   }
 
-  /// Full details for a single movie.
   Future<MovieDetail> getMovieDetail(int id) async {
     final response = await _dio.get('/movie/$id');
     return MovieDetail.fromJson(response.data as Map<String, dynamic>);

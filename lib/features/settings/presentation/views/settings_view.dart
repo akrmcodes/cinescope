@@ -5,7 +5,6 @@ import 'package:cinescope/features/auth/presentation/views/login_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-/// App settings — theme toggle and sign out.
 class SettingsView extends StatelessWidget {
   const SettingsView({super.key});
 

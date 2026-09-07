@@ -9,7 +9,6 @@ import 'package:cinescope/features/watched/presentation/manager/watched_state.da
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-/// Movies the user has marked as watched (stored in SharedPreferences).
 class WatchedView extends StatefulWidget {
   const WatchedView({super.key});
 
@@ -58,9 +57,7 @@ class _WatchedViewState extends State<WatchedView> {
         }
         if (state is WatchedLoaded) {
           if (state.movies.isEmpty) {
-            return const Center(
-              child: Text('No watched movies yet'),
-            );
+            return const Center(child: Text('No watched movies yet'));
           }
 
           return ListView.builder(
@@ -74,8 +71,10 @@ class _WatchedViewState extends State<WatchedView> {
               return Card(
                 margin: const EdgeInsets.only(bottom: 8),
                 child: ListTile(
-                  contentPadding:
-                      const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 4,
+                  ),
                   leading: ClipRRect(
                     borderRadius: BorderRadius.circular(6),
                     child: CachedNetworkImage(

@@ -1,7 +1,6 @@
 import 'package:cinescope/features/movies/data/models/movie.dart';
 import 'package:equatable/equatable.dart';
 
-/// States for [BrowseCubit].
 sealed class BrowseState extends Equatable {
   const BrowseState();
 
@@ -9,17 +8,14 @@ sealed class BrowseState extends Equatable {
   List<Object?> get props => [];
 }
 
-/// Before browse data is fetched.
 class BrowseInitial extends BrowseState {
   const BrowseInitial();
 }
 
-/// Movies are loading from TMDB.
 class BrowseLoading extends BrowseState {
   const BrowseLoading();
 }
 
-/// Filtered and sorted movies ready to display.
 class BrowseLoaded extends BrowseState {
   const BrowseLoaded({
     required this.movies,
@@ -35,7 +31,6 @@ class BrowseLoaded extends BrowseState {
   List<Object?> get props => [movies, selectedGenre, sortBy];
 }
 
-/// Failed to load browse data.
 class BrowseError extends BrowseState {
   const BrowseError(this.message);
 

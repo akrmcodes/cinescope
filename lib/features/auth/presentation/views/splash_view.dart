@@ -5,7 +5,6 @@ import 'package:cinescope/features/auth/presentation/views/login_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-/// App launch view — checks auth then routes to Login or Home.
 class SplashView extends StatefulWidget {
   const SplashView({super.key});
 

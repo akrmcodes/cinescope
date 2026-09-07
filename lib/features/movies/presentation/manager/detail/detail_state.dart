@@ -1,7 +1,6 @@
 import 'package:cinescope/features/movies/data/models/movie_detail.dart';
 import 'package:equatable/equatable.dart';
 
-/// States for [DetailCubit].
 sealed class DetailState extends Equatable {
   const DetailState();
 
@@ -9,17 +8,14 @@ sealed class DetailState extends Equatable {
   List<Object?> get props => [];
 }
 
-/// Before movie details are fetched.
 class DetailInitial extends DetailState {
   const DetailInitial();
 }
 
-/// Movie details are loading.
 class DetailLoading extends DetailState {
   const DetailLoading();
 }
 
-/// Movie details loaded successfully.
 class DetailLoaded extends DetailState {
   const DetailLoaded(this.detail);
 
@@ -29,7 +25,6 @@ class DetailLoaded extends DetailState {
   List<Object?> get props => [detail];
 }
 
-/// Failed to load movie details.
 class DetailError extends DetailState {
   const DetailError(this.message);
 

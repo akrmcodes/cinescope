@@ -1,6 +1,5 @@
 import 'package:equatable/equatable.dart';
 
-/// Movie summary from TMDB list endpoints (trending, popular, search).
 class Movie extends Equatable {
   const Movie({
     required this.id,
@@ -19,7 +18,6 @@ class Movie extends Equatable {
   final String releaseDate;
   final String overview;
 
-  /// TMDB genre IDs (e.g. 28 = Action). Used for browse filters.
   final List<int> genreIds;
 
   factory Movie.fromJson(Map<String, dynamic> json) {
@@ -35,7 +33,6 @@ class Movie extends Equatable {
     );
   }
 
-  /// Used when saving a movie to the Firestore watchlist.
   Map<String, dynamic> toJson() {
     return {
       'id': id,
@@ -49,6 +46,13 @@ class Movie extends Equatable {
   }
 
   @override
-  List<Object?> get props =>
-      [id, title, posterPath, rating, releaseDate, overview, genreIds];
+  List<Object?> get props => [
+    id,
+    title,
+    posterPath,
+    rating,
+    releaseDate,
+    overview,
+    genreIds,
+  ];
 }

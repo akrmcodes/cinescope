@@ -2,7 +2,6 @@ import 'package:cinescope/core/services/api_service.dart';
 import 'package:cinescope/features/movies/data/models/movie.dart';
 import 'package:cinescope/features/movies/data/models/movie_detail.dart';
 
-/// Delegates TMDB API calls to [ApiService].
 class MoviesRepo {
   MoviesRepo(this._apiService);
 
@@ -16,6 +15,5 @@ class MoviesRepo {
   Future<List<Movie>> searchMovies(String query) =>
       _apiService.searchMovies(query);
 
-  Future<MovieDetail> getMovieDetail(int id) =>
-      _apiService.getMovieDetail(id);
+  Future<MovieDetail> getMovieDetail(int id) => _apiService.getMovieDetail(id);
 }

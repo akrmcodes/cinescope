@@ -4,7 +4,6 @@ import 'package:cinescope/features/auth/presentation/manager/auth_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-/// Google Sign-In view for unauthenticated users.
 class LoginView extends StatelessWidget {
   const LoginView({super.key});
 
@@ -19,9 +18,9 @@ class LoginView extends StatelessWidget {
           );
         }
         if (state is AuthError) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(state.message)),
-          );
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(state.message)));
         }
       },
       child: Scaffold(

@@ -1,6 +1,5 @@
 import 'package:equatable/equatable.dart';
 
-/// Full movie details from TMDB `GET /movie/{id}`.
 class MovieDetail extends Equatable {
   const MovieDetail({
     required this.id,
@@ -42,14 +41,14 @@ class MovieDetail extends Equatable {
 
   @override
   List<Object?> get props => [
-        id,
-        title,
-        overview,
-        posterPath,
-        backdropPath,
-        rating,
-        releaseDate,
-        runtime,
-        genres,
-      ];
+    id,
+    title,
+    overview,
+    posterPath,
+    backdropPath,
+    rating,
+    releaseDate,
+    runtime,
+    genres,
+  ];
 }

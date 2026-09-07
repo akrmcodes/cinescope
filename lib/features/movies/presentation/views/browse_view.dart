@@ -7,7 +7,6 @@ import 'package:cinescope/features/movies/presentation/views/detail_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-/// Browse movies with working genre filters and sort dropdown.
 class BrowseView extends StatefulWidget {
   const BrowseView({super.key});
 
@@ -45,8 +44,9 @@ class _BrowseViewState extends State<BrowseView> {
   Widget build(BuildContext context) {
     return BlocBuilder<BrowseCubit, BrowseState>(
       builder: (context, state) {
-        final selectedGenre =
-            state is BrowseLoaded ? state.selectedGenre : 'All';
+        final selectedGenre = state is BrowseLoaded
+            ? state.selectedGenre
+            : 'All';
         final sortBy = state is BrowseLoaded ? state.sortBy : 'Popular';
 
         return Column(
@@ -75,10 +75,7 @@ class _BrowseViewState extends State<BrowseView> {
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
               child: Row(
                 children: [
-                  Text(
-                    'Sort by',
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
+                  Text('Sort by', style: Theme.of(context).textTheme.bodySmall),
                   const SizedBox(width: 12),
                   DropdownButton<String>(
                     value: sortBy,
@@ -138,10 +135,7 @@ class _BrowseViewState extends State<BrowseView> {
         itemCount: state.movies.length,
         itemBuilder: (context, index) {
           final movie = state.movies[index];
-          return MovieCard(
-            movie: movie,
-            onTap: () => _openDetail(movie.id),
-          );
+          return MovieCard(movie: movie, onTap: () => _openDetail(movie.id));
         },
       );
     }

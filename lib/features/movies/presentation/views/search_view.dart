@@ -7,7 +7,6 @@ import 'package:cinescope/features/movies/presentation/views/detail_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-/// Search movies with debounced TMDB queries.
 class SearchView extends StatefulWidget {
   const SearchView({super.key});
 
@@ -47,8 +46,7 @@ class _SearchViewState extends State<SearchView> {
                 border: OutlineInputBorder(),
                 prefixIcon: Icon(Icons.search),
               ),
-              onChanged: (query) =>
-                  context.read<SearchCubit>().search(query),
+              onChanged: (query) => context.read<SearchCubit>().search(query),
             ),
           ),
           Expanded(
@@ -68,9 +66,8 @@ class _SearchViewState extends State<SearchView> {
                 if (state is SearchError) {
                   return ErrorView(
                     message: state.message,
-                    onRetry: () => context
-                        .read<SearchCubit>()
-                        .search(_controller.text),
+                    onRetry: () =>
+                        context.read<SearchCubit>().search(_controller.text),
                   );
                 }
                 if (state is SearchLoaded) {
@@ -78,11 +75,11 @@ class _SearchViewState extends State<SearchView> {
                     padding: const EdgeInsets.all(12),
                     gridDelegate:
                         const SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 2,
-                      childAspectRatio: 0.65,
-                      crossAxisSpacing: 8,
-                      mainAxisSpacing: 8,
-                    ),
+                          crossAxisCount: 2,
+                          childAspectRatio: 0.65,
+                          crossAxisSpacing: 8,
+                          mainAxisSpacing: 8,
+                        ),
                     itemCount: state.results.length,
                     itemBuilder: (context, index) {
                       final movie = state.results[index];

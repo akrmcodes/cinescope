@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// CineScope dark theme — Amber primary, charcoal background.
 final ThemeData cineScopeTheme = ThemeData(
   brightness: Brightness.dark,
   scaffoldBackgroundColor: const Color(0xFF121212),
@@ -26,7 +25,6 @@ final ThemeData cineScopeTheme = ThemeData(
   useMaterial3: true,
 );
 
-/// CineScope light theme — Amber primary, clean white background.
 final ThemeData cineScopeLightTheme = ThemeData(
   brightness: Brightness.light,
   scaffoldBackgroundColor: const Color(0xFFF5F5F5),

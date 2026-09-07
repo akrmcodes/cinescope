@@ -21,7 +21,6 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-/// Root widget: provides all Cubits and configures [MaterialApp].
 class CineScopeApp extends StatelessWidget {
   const CineScopeApp({super.key});
 
@@ -39,38 +38,21 @@ class CineScopeApp extends StatelessWidget {
 
     return MultiBlocProvider(
       providers: [
-        BlocProvider(
-          create: (_) => AuthCubit(authRepo, prefsService),
-        ),
-        BlocProvider(
-          create: (_) => ThemeCubit(prefsService)..loadTheme(),
-        ),
-        BlocProvider(
-          create: (_) => WatchlistCubit(watchlistRepo, userId),
-        ),
-        BlocProvider(
-          create: (_) => WatchedCubit(watchedRepo)..loadWatched(),
-        ),
-        BlocProvider(
-          create: (_) => HomeCubit(moviesRepo),
-        ),
-        BlocProvider(
-          create: (_) => BrowseCubit(moviesRepo)..loadBrowseData(),
-        ),
-        BlocProvider(
-          create: (_) => SearchCubit(moviesRepo),
-        ),
-        BlocProvider(
-          create: (_) => DetailCubit(moviesRepo),
-        ),
-        BlocProvider(
-          create: (_) => RecommendationCubit(recommendationRepo),
-        ),
+        BlocProvider(create: (_) => AuthCubit(authRepo, prefsService)),
+        BlocProvider(create: (_) => ThemeCubit(prefsService)..loadTheme()),
+        BlocProvider(create: (_) => WatchlistCubit(watchlistRepo, userId)),
+        BlocProvider(create: (_) => WatchedCubit(watchedRepo)..loadWatched()),
+        BlocProvider(create: (_) => HomeCubit(moviesRepo)),
+        BlocProvider(create: (_) => BrowseCubit(moviesRepo)..loadBrowseData()),
+        BlocProvider(create: (_) => SearchCubit(moviesRepo)),
+        BlocProvider(create: (_) => DetailCubit(moviesRepo)),
+        BlocProvider(create: (_) => RecommendationCubit(recommendationRepo)),
       ],
       child: BlocBuilder<ThemeCubit, ThemeState>(
         builder: (context, themeState) {
-          final isDarkMode =
-              themeState is ThemeLoaded ? themeState.isDarkMode : true;
+          final isDarkMode = themeState is ThemeLoaded
+              ? themeState.isDarkMode
+              : true;
 
           return MaterialApp(
             title: 'CineScope',

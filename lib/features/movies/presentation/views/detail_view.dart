@@ -13,7 +13,6 @@ import 'package:cinescope/features/watchlist/presentation/manager/watchlist_stat
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-/// Full movie details with backdrop, genres, watchlist, and watched toggles.
 class DetailView extends StatefulWidget {
   const DetailView({super.key, required this.movieId});
 

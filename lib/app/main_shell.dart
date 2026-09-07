@@ -6,7 +6,6 @@ import 'package:cinescope/features/watched/presentation/views/watched_view.dart'
 import 'package:cinescope/features/watchlist/presentation/views/watchlist_view.dart';
 import 'package:flutter/material.dart';
 
-/// Root shell after login — 5-tab bottom navigation.
 class MainShell extends StatefulWidget {
   const MainShell({super.key});
 

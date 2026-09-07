@@ -3,13 +3,8 @@ import 'package:cinescope/core/services/api_constants.dart';
 import 'package:cinescope/features/movies/data/models/movie.dart';
 import 'package:flutter/material.dart';
 
-/// Reusable movie poster card with title overlay and rating badge.
 class MovieCard extends StatelessWidget {
-  const MovieCard({
-    super.key,
-    required this.movie,
-    required this.onTap,
-  });
+  const MovieCard({super.key, required this.movie, required this.onTap});
 
   final Movie movie;
   final VoidCallback onTap;

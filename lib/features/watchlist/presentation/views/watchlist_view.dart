@@ -10,7 +10,6 @@ import 'package:cinescope/features/watchlist/presentation/manager/watchlist_stat
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-/// Watchlist tab — saved movies with overflow menu.
 class WatchlistView extends StatefulWidget {
   const WatchlistView({super.key});
 
@@ -47,9 +46,9 @@ class _WatchlistViewState extends State<WatchlistView> {
   Future<void> _markAsWatched(Movie movie) async {
     await context.read<WatchedCubit>().addMovie(movie);
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('${movie.title} marked as watched')),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text('${movie.title} marked as watched')));
   }
 
   void _handleMenu(String action, Movie movie) {
@@ -92,8 +91,10 @@ class _WatchlistViewState extends State<WatchlistView> {
               return Card(
                 margin: const EdgeInsets.only(bottom: 8),
                 child: ListTile(
-                  contentPadding:
-                      const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 4,
+                  ),
                   leading: ClipRRect(
                     borderRadius: BorderRadius.circular(6),
                     child: CachedNetworkImage(
