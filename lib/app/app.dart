@@ -14,6 +14,8 @@ import 'package:cinescope/features/settings/logic/settings_cubit.dart';
 import 'package:cinescope/features/settings/logic/settings_state.dart';
 import 'package:cinescope/features/watchlist/data/watchlist_service.dart';
 import 'package:cinescope/features/watchlist/logic/watchlist_cubit.dart';
+import 'package:cinescope/features/watched/data/watched_service.dart';
+import 'package:cinescope/features/watched/logic/watched_cubit.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -29,6 +31,7 @@ class CineScopeApp extends StatelessWidget {
     final apiService = ApiService();
     final movieRepository = MovieRepository(apiService);
     final watchlistService = WatchlistService();
+    final watchedService = WatchedService();
     final backendService = BackendService();
 
     final userId = FirebaseAuth.instance.currentUser?.uid ?? '';
@@ -43,6 +46,9 @@ class CineScopeApp extends StatelessWidget {
         ),
         BlocProvider(
           create: (_) => WatchlistCubit(watchlistService, userId),
+        ),
+        BlocProvider(
+          create: (_) => WatchedCubit(watchedService)..loadWatched(),
         ),
         BlocProvider(
           create: (_) => HomeCubit(movieRepository),

@@ -5,6 +5,23 @@ Agents must append an entry after every completed task.
 
 ---
 
+## 2026-09-07 — Watched feature wired (fix detail vs watchlist confusion)
+
+**Phase:** Phase 7B — Logic Wiring  
+**Status:** Done
+
+### What changed
+- Implemented `WatchedService` (SharedPreferences JSON list), `WatchedCubit`, `WatchedState`
+- Detail screen: separated icons — `check_circle` = Watched, `bookmark` = Watchlist (removed misleading `playlist_add`)
+- Both toggles always visible; each updates its own list independently
+- `WatchedScreen` loads and displays watched movies; remove via overflow menu
+- Watchlist “Mark as Watched” menu now calls `WatchedCubit.addMovie`
+- Registered `WatchedCubit` in `app.dart`
+- `flutter analyze` — zero issues
+
+### Notes
+- Watchlist = Firestore; Watched = SharedPreferences — clear defense distinction
+
 ## 2026-09-07 — Detail watchlist fix + theme toggle + settings cleanup
 
 **Phase:** Phase 7 — Creative UI Enhancement  

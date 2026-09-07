@@ -3,6 +3,7 @@ import 'package:cinescope/core/widgets/loading_indicator.dart';
 import 'package:cinescope/core/widgets/movie_card.dart';
 import 'package:cinescope/features/movies/data/models/movie.dart';
 import 'package:cinescope/features/movies/presentation/detail_screen.dart';
+import 'package:cinescope/features/watched/logic/watched_cubit.dart';
 import 'package:cinescope/features/watchlist/logic/watchlist_cubit.dart';
 import 'package:cinescope/features/watchlist/logic/watchlist_state.dart';
 import 'package:flutter/material.dart';
@@ -37,6 +38,14 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
     );
   }
 
+  Future<void> _markAsWatched(Movie movie) async {
+    await context.read<WatchedCubit>().addMovie(movie);
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('${movie.title} marked as watched')),
+    );
+  }
+
   void _handleMenuAction(String action, Movie movie) {
     switch (action) {
       case 'details':
@@ -44,9 +53,7 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
       case 'remove':
         _removeMovie(movie);
       case 'watched':
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Mark as Watched — coming soon')),
-        );
+        _markAsWatched(movie);
     }
   }
 
