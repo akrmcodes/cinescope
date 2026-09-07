@@ -10,6 +10,8 @@ import 'package:cinescope/features/movies/data/movie_repository.dart';
 import 'package:cinescope/features/movies/logic/detail/detail_cubit.dart';
 import 'package:cinescope/features/movies/logic/home/home_cubit.dart';
 import 'package:cinescope/features/movies/logic/search/search_cubit.dart';
+import 'package:cinescope/features/settings/logic/settings_cubit.dart';
+import 'package:cinescope/features/settings/logic/settings_state.dart';
 import 'package:cinescope/features/watchlist/data/watchlist_service.dart';
 import 'package:cinescope/features/watchlist/logic/watchlist_cubit.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -37,6 +39,9 @@ class CineScopeApp extends StatelessWidget {
           create: (_) => AuthCubit(authService, prefsService),
         ),
         BlocProvider(
+          create: (_) => SettingsCubit(prefsService)..loadSettings(),
+        ),
+        BlocProvider(
           create: (_) => WatchlistCubit(watchlistService, userId),
         ),
         BlocProvider(
@@ -52,11 +57,19 @@ class CineScopeApp extends StatelessWidget {
           create: (_) => RecommendationCubit(backendService),
         ),
       ],
-      child: MaterialApp(
-        title: 'CineScope',
-        theme: cineScopeTheme,
-        debugShowCheckedModeBanner: false,
-        home: const SplashScreen(),
+      child: BlocBuilder<SettingsCubit, SettingsState>(
+        builder: (context, settingsState) {
+          final isDarkMode = settingsState is SettingsLoaded
+              ? settingsState.isDarkMode
+              : true;
+
+          return MaterialApp(
+            title: 'CineScope',
+            theme: isDarkMode ? cineScopeTheme : cineScopeLightTheme,
+            debugShowCheckedModeBanner: false,
+            home: const SplashScreen(),
+          );
+        },
       ),
     );
   }

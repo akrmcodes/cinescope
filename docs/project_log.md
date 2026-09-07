@@ -5,6 +5,22 @@ Agents must append an entry after every completed task.
 
 ---
 
+## 2026-09-07 — Detail watchlist fix + theme toggle + settings cleanup
+
+**Phase:** Phase 7 — Creative UI Enhancement  
+**Status:** Done
+
+### What changed
+- Fixed detail screen watchlist toggle — `BlocBuilder` now reacts to `WatchlistState` so icon updates after add/remove
+- Added `playlist_add` icon next to bookmark on detail (AppBar + small FAB) for clear “add to watchlist” action
+- Added `SettingsCubit` + `SettingsState`; theme switch persists via `PrefsService.isDarkMode`
+- Added `cineScopeLightTheme` in `theme.dart`; `MaterialApp` theme driven by `SettingsCubit` in `app.dart`
+- Removed TMDB attribution text from Settings screen
+- `flutter analyze` — zero issues
+
+### Notes
+- Dark mode default remains `true`; preference survives app restart
+
 ## 2026-09-07 — Phase 7A Creative UI (layout first)
 
 **Phase:** Phase 7 — Creative UI Enhancement  
