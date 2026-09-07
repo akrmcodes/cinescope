@@ -5,6 +5,21 @@ Agents must append an entry after every completed task.
 
 ---
 
+## 2026-07-29 — Build verification (Gradle network + device noise)
+
+**Phase:** Phase 6 — Submission Preparation  
+**Status:** Done
+
+### What changed
+- Re-ran `flutter analyze` — zero issues
+- Built `app-debug.apk` successfully (`flutter build apk --debug`, ~170s)
+- Confirmed `flutter doctor` — all toolchains green, network resources available
+- Diagnosed terminal failures: Gradle `nodename nor servname provided` = transient DNS/offline during dependency download; `package:daftar/...` logs = unrelated app on the connected phone, not CineScope
+
+### Notes
+- If `flutter run` fails with “Gradle threw an error while downloading artifacts”, retry on stable Wi‑Fi/VPN off; first build after `flutter clean` needs internet for Maven
+- CineScope code and Android config are fine — no project changes required for this issue
+
 ## 2026-07-29 — Phase 6.4 Code hygiene + release fix
 
 **Phase:** Phase 6 — Submission Preparation  
