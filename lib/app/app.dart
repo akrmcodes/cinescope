@@ -7,6 +7,7 @@ import 'package:cinescope/features/auth/data/auth_service.dart';
 import 'package:cinescope/features/auth/logic/auth_cubit.dart';
 import 'package:cinescope/features/auth/presentation/splash_screen.dart';
 import 'package:cinescope/features/movies/data/movie_repository.dart';
+import 'package:cinescope/features/movies/logic/browse/browse_cubit.dart';
 import 'package:cinescope/features/movies/logic/detail/detail_cubit.dart';
 import 'package:cinescope/features/movies/logic/home/home_cubit.dart';
 import 'package:cinescope/features/movies/logic/search/search_cubit.dart';
@@ -52,6 +53,9 @@ class CineScopeApp extends StatelessWidget {
         ),
         BlocProvider(
           create: (_) => HomeCubit(movieRepository),
+        ),
+        BlocProvider(
+          create: (_) => BrowseCubit(movieRepository)..loadBrowseData(),
         ),
         BlocProvider(
           create: (_) => SearchCubit(movieRepository),

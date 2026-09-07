@@ -792,14 +792,14 @@ Practice these common modification requests:
 **Goal:** Wire layout placeholders to real data and preferences.
 
 - [ ] **7.8** Add `cineScopeLightTheme` in `theme.dart`; `SettingsCubit` + `PrefsService.isDarkMode` drives `MaterialApp.theme`
-- [ ] **7.9** `BrowseCubit` — client-side filter/sort on popular movies (no new TMDB endpoint)
+- [x] **7.9** `BrowseCubit` — client-side filter/sort on popular movies (no new TMDB endpoint)
 - [ ] **7.10** `watched/` feature — `WatchedService` (SharedPreferences JSON), `WatchedCubit`, wire "Mark as Watched"
 - [ ] **7.11** Manual smoke test + `flutter analyze`; append `docs/project_log.md`
 
 ### Phase 7B Validation Gate
 
 - [ ] Theme toggle persists across app restarts
-- [ ] Browse filters actually filter the grid
+- [x] Browse filters actually filter the grid
 - [ ] Watched list saves/removes via SharedPreferences
 - [ ] "Mark as Watched" from watchlist menu works
 - [ ] All 6 original professor features still work

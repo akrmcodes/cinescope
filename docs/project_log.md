@@ -5,6 +5,21 @@ Agents must append an entry after every completed task.
 
 ---
 
+## 2026-09-07 — Browse genre filters wired
+
+**Phase:** Phase 7B — Logic Wiring  
+**Status:** Done
+
+### What changed
+- Added `genreIds` to `Movie` model (parsed from TMDB `genre_ids`)
+- Created `BrowseCubit` + `BrowseState` — loads popular + trending, filters by TMDB genre ID client-side
+- Rewired `browse_screen.dart` to use `BrowseCubit`; chips and sort dropdown now update the grid
+- Empty state shows when no movies match selected genre
+- `flutter analyze` — zero issues
+
+### Notes
+- No new API endpoint — uses existing popular/trending data with TMDB genre IDs (28=Action, 35=Comedy, etc.)
+
 ## 2026-09-07 — Watched feature wired (fix detail vs watchlist confusion)
 
 **Phase:** Phase 7B — Logic Wiring  
