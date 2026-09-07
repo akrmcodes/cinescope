@@ -25,8 +25,8 @@ When implementing features or scaffolding the app:
 
 ## Team Defense Split (do not reshape ownership)
 
-- **A:** auth, watchlist, backend, `main.dart`, `app.dart`
-- **B:** HomeCubit, ApiService, repository, models
-- **C:** Search/Detail Cubits, screens, reusable widgets
+- **A:** auth, watchlist, recommendation, `main.dart`, `app.dart`
+- **B:** HomeCubit, ApiService, MoviesRepo, models
+- **C:** Search/Detail Cubits, views, reusable widgets
 
 If a request conflicts with the plan, prefer the plan and explain the conflict briefly.

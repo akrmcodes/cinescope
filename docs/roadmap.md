@@ -684,15 +684,15 @@ Test every feature manually:
 **6.5 Defense Preparation**
 
 - [ ] **Student A** reviews: `auth/` feature, `watchlist/` feature, backend code, `main.dart`, `app.dart`
-- [ ] **Student B** reviews: `HomeCubit`, `ApiService`, `MovieRepository`, models
-- [ ] **Student C** reviews: `SearchCubit`, `DetailCubit`, all screens, reusable widgets
+- [ ] **Student B** reviews: `HomeCubit`, `ApiService`, `MoviesRepo`, models
+- [ ] **Student C** reviews: `SearchCubit`, `DetailCubit`, all views, reusable widgets
 
 Each student practices answering:
 
-1. "Explain your architecture." → "MVVM + Feature-Based. Each feature has data, logic, and presentation layers."
+1. "Explain your architecture." → "MVVM + Feature-Based. Same folders as the sample: repos in data, Cubits in presentation/manager, Views in presentation/views."
 2. "What is the Cubit?" → "It's our ViewModel. It manages state. We call a method, it emits a state, the UI rebuilds."
 3. "Show me how API calls work." → Open `api_service.dart`, show Dio setup and one endpoint method.
-4. "Show me Firestore." → Open `watchlist_service.dart`, show collection path and CRUD.
+4. "Show me Firestore." → Open `watchlist_repo.dart`, show collection path and CRUD.
 5. "What does SharedPreferences do?" → "Stores login status locally so the user doesn't have to sign in every time."
 6. "Explain the backend." → "Simple Express server returning JSON. Hosted free on Render. Flutter calls it with Dio."
 
@@ -703,10 +703,10 @@ Practice these common modification requests:
 | Possible Request | What to Do |
 |---|---|
 | "Add a new field to the movie card" | Add field to `Movie` model, update `fromJson()`, update `MovieCard` widget |
-| "Change the primary color" | Go to `theme.dart`, change the hex value |
-| "Add a new API endpoint" | Add method to `ApiService`, add method to repository, call from Cubit |
+| "Change the primary color" | Go to `app_theme.dart`, change the hex value |
+| "Add a new API endpoint" | Add method to `ApiService`, add method to the repo, call from Cubit |
 | "Sort watchlist by date" | Modify Firestore query with `.orderBy('addedAt')` |
-| "Change the grid to a list" | Replace `GridView.builder` with `ListView.builder` in the screen |
+| "Change the grid to a list" | Replace `GridView.builder` with `ListView.builder` in the view |
 
 **6.7 Submission Checklist**
 
@@ -811,26 +811,28 @@ Practice these common modification requests:
 | Location | Files | Purpose |
 |---|---|---|
 | `lib/` | `main.dart` | App entry point |
-| `lib/app/` | `app.dart`, `theme.dart`, `main_shell.dart` | App config, theme, bottom nav shell |
+| `lib/app/` | `app.dart`, `main_shell.dart` | MaterialApp + bottom nav shell |
+| `lib/cubits/theme_cubit/` | `theme_cubit.dart`, `theme_state.dart` | Dark/light theme |
+| `lib/core/theme/` | `app_theme.dart` | ThemeData |
 | `lib/core/services/` | `api_service.dart`, `api_constants.dart`, `prefs_service.dart` | Shared services |
 | `lib/core/widgets/` | `movie_card.dart`, `loading_indicator.dart`, `error_view.dart` | Shared widgets |
-| `lib/features/auth/data/` | `auth_service.dart` | Firebase Auth wrapper |
-| `lib/features/auth/logic/` | `auth_cubit.dart`, `auth_state.dart` | Auth state management |
-| `lib/features/auth/presentation/` | `login_screen.dart`, `splash_screen.dart` | Auth screens |
-| `lib/features/watchlist/data/` | `watchlist_service.dart` | Firestore CRUD |
-| `lib/features/watchlist/logic/` | `watchlist_cubit.dart`, `watchlist_state.dart` | Watchlist state management |
-| `lib/features/watchlist/presentation/` | `watchlist_screen.dart` | Watchlist screen |
-| `lib/features/movies/data/` | `movie_repository.dart` | API call delegation |
+| `lib/features/auth/data/repos/` | `auth_repo.dart` | Firebase Auth wrapper |
+| `lib/features/auth/presentation/manager/` | `auth_cubit.dart`, `auth_state.dart` | Auth ViewModel |
+| `lib/features/auth/presentation/views/` | `login_view.dart`, `splash_view.dart` | Auth views |
+| `lib/features/watchlist/data/repos/` | `watchlist_repo.dart` | Firestore CRUD |
+| `lib/features/watchlist/presentation/manager/` | `watchlist_cubit.dart`, `watchlist_state.dart` | Watchlist ViewModel |
+| `lib/features/watchlist/presentation/views/` | `watchlist_view.dart` | Watchlist view |
+| `lib/features/watched/data/repos/` | `watched_repo.dart` | SharedPreferences watched list |
+| `lib/features/watched/presentation/manager/` | `watched_cubit.dart`, `watched_state.dart` | Watched ViewModel |
+| `lib/features/watched/presentation/views/` | `watched_view.dart` | Watched view |
 | `lib/features/movies/data/models/` | `movie.dart`, `movie_detail.dart` | Data models |
-| `lib/features/movies/logic/home/` | `home_cubit.dart`, `home_state.dart` | Home state management |
-| `lib/features/movies/logic/search/` | `search_cubit.dart`, `search_state.dart` | Search state management |
-| `lib/features/movies/logic/detail/` | `detail_cubit.dart`, `detail_state.dart` | Detail state management |
-| `lib/features/movies/presentation/` | `home_screen.dart`, `search_screen.dart`, `detail_screen.dart`, `browse_screen.dart` | Movie screens |
-| `lib/features/watched/presentation/` | `watched_screen.dart` | Watched movies screen (SharedPreferences in 7B) |
-| `lib/features/settings/presentation/` | `settings_screen.dart` | Settings + theme toggle |
-| `lib/backend/data/` | `backend_service.dart` | Backend API call |
-| `lib/backend/logic/` | `recommendation_cubit.dart`, `recommendation_state.dart` | Backend state management |
-| **Total** | **~35 files** | Highly manageable for a beginner team |
+| `lib/features/movies/data/repos/` | `movies_repo.dart` | TMDB API delegation |
+| `lib/features/movies/presentation/manager/` | `home/`, `search/`, `detail/`, `browse/` | Movie Cubits |
+| `lib/features/movies/presentation/views/` | `home_view.dart`, `search_view.dart`, `detail_view.dart`, `browse_view.dart` | Movie views |
+| `lib/features/settings/presentation/views/` | `settings_view.dart` | Settings + logout |
+| `lib/features/recommendation/data/repos/` | `recommendation_repo.dart` | Bonus backend call |
+| `lib/features/recommendation/presentation/manager/` | `recommendation_cubit.dart`, `recommendation_state.dart` | Staff Pick ViewModel |
+| **Total** | **~45 files** | Manageable for a beginner team |
 
 ## Appendix B: Package Summary
 

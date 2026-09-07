@@ -23,9 +23,9 @@ Do not invent features, packages, or folders outside those documents.
 
 ## Architecture (Fixed)
 
-- **MVVM + Feature-Based** under `lib/features/<name>/{data,logic,presentation}/`
-- Cubit = ViewModel · Screen = View · Services/models = Model
-- Shared code lives in `lib/core/` · App config in `lib/app/` · Bonus in `lib/backend/`
+- **MVVM + Feature-Based** under `lib/features/<name>/data/` + `presentation/{manager,views}/`
+- Cubit = ViewModel (`presentation/manager`) · View = `*_view.dart` · Repo/models = Model
+- Shared code lives in `lib/core/` · App config in `lib/app/` · Theme Cubit in `lib/cubits/` · Bonus in `lib/features/recommendation/`
 
 ## Audience
 

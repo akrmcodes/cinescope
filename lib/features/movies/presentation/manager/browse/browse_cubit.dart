@@ -1,13 +1,13 @@
-import 'package:cinescope/features/movies/data/movie_repository.dart';
 import 'package:cinescope/features/movies/data/models/movie.dart';
-import 'package:cinescope/features/movies/logic/browse/browse_state.dart';
+import 'package:cinescope/features/movies/data/repos/movies_repo.dart';
+import 'package:cinescope/features/movies/presentation/manager/browse/browse_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// Loads movies for the Browse tab and applies client-side genre filter + sort.
 class BrowseCubit extends Cubit<BrowseState> {
   BrowseCubit(this._repository) : super(const BrowseInitial());
 
-  final MovieRepository _repository;
+  final MoviesRepo _repository;
 
   /// TMDB genre IDs used by filter chips.
   static const Map<String, int> genreIds = {

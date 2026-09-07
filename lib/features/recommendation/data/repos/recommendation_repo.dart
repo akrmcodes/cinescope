@@ -2,8 +2,9 @@ import 'package:cinescope/core/services/api_constants.dart';
 import 'package:dio/dio.dart';
 
 /// Fetches the Staff Pick recommendation from the bonus Express backend.
-class BackendService {
-  BackendService() : _dio = Dio(BaseOptions(baseUrl: ApiConstants.backendBaseUrl));
+class RecommendationRepo {
+  RecommendationRepo()
+      : _dio = Dio(BaseOptions(baseUrl: ApiConstants.backendBaseUrl));
 
   final Dio _dio;
 

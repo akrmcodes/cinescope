@@ -1,9 +1,9 @@
-import 'package:cinescope/features/movies/presentation/browse_screen.dart';
-import 'package:cinescope/features/movies/presentation/home_screen.dart';
-import 'package:cinescope/features/movies/presentation/search_screen.dart';
-import 'package:cinescope/features/settings/presentation/settings_screen.dart';
-import 'package:cinescope/features/watched/presentation/watched_screen.dart';
-import 'package:cinescope/features/watchlist/presentation/watchlist_screen.dart';
+import 'package:cinescope/features/movies/presentation/views/browse_view.dart';
+import 'package:cinescope/features/movies/presentation/views/home_view.dart';
+import 'package:cinescope/features/movies/presentation/views/search_view.dart';
+import 'package:cinescope/features/settings/presentation/views/settings_view.dart';
+import 'package:cinescope/features/watched/presentation/views/watched_view.dart';
+import 'package:cinescope/features/watchlist/presentation/views/watchlist_view.dart';
 import 'package:flutter/material.dart';
 
 /// Root shell after login — 5-tab bottom navigation.
@@ -25,12 +25,12 @@ class _MainShellState extends State<MainShell> {
     'Settings',
   ];
 
-  static const _screens = [
-    HomeScreen(),
-    BrowseScreen(),
-    WatchlistScreen(),
-    WatchedScreen(),
-    SettingsScreen(),
+  static const _views = [
+    HomeView(),
+    BrowseView(),
+    WatchlistView(),
+    WatchedView(),
+    SettingsView(),
   ];
 
   @override
@@ -45,13 +45,13 @@ class _MainShellState extends State<MainShell> {
               onPressed: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (_) => const SearchScreen()),
+                  MaterialPageRoute(builder: (_) => const SearchView()),
                 );
               },
             ),
         ],
       ),
-      body: _screens[_currentIndex],
+      body: _views[_currentIndex],
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _currentIndex,
         onTap: (index) => setState(() => _currentIndex = index),

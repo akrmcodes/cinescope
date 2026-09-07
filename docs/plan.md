@@ -30,7 +30,7 @@ This section maps **every professor requirement** to a concrete implementation i
 
 | Professor Requirement | Our Implementation | Status |
 |---|---|---|
-| MVVM + Feature-Based Architecture | `lib/features/<name>/` each with `data/`, `logic/`, `presentation/` | ✅ |
+| MVVM + Feature-Based Architecture | `lib/features/<name>/` with `data/repos`, `presentation/manager`, `presentation/views` | ✅ |
 | Feature 1: Firebase Authentication | Google Sign-In via `firebase_auth` + `google_sign_in` | ✅ |
 | Feature 2: Firebase Firestore | Watchlist collection in Firestore — add/remove/read movies | ✅ |
 | Feature 3: API Endpoint #1 | TMDB `/trending/movie/week` — Trending movies | ✅ |
@@ -83,8 +83,9 @@ The professor requires **MVVM combined with Feature-Based Architecture**. Here i
 │                                                     │
 │  ┌──────────┐  ┌──────────────┐  ┌──────────────┐  │
 │  │  Model    │  │  ViewModel   │  │    View      │  │
-│  │  (data/)  │  │  (logic/)    │  │(presentation)│  │
-│  │          │  │  = Cubit      │  │  = Screen    │  │
+│  │  data/    │  │presentation/ │  │presentation/ │  │
+│  │  repos    │  │  manager     │  │   views      │  │
+│  │          │  │  = Cubit      │  │  = View      │  │
 │  └──────────┘  └──────────────┘  └──────────────┘  │
 └─────────────────────────────────────────────────────┘
 ```
@@ -93,21 +94,21 @@ The professor requires **MVVM combined with Feature-Based Architecture**. Here i
 
 | MVVM Layer | Our Implementation | Folder |
 |---|---|---|
-| **Model** | Data classes, API service, Firestore service | `data/` inside each feature |
-| **ViewModel** | Cubit (manages state, calls Model layer) | `logic/` inside each feature |
-| **View** | Screen widgets (reacts to Cubit state) | `presentation/` inside each feature |
+| **Model** | Models + repos (API / Firestore / prefs wrappers) | `data/models/` and `data/repos/` |
+| **ViewModel** | Cubit (manages state, calls the repo) | `presentation/manager/` |
+| **View** | View widgets (reacts to Cubit state) | `presentation/views/` |
 
 ### Dependency Flow (One Direction Only)
 
 ```
-View (Screen) ──uses──▶ ViewModel (Cubit) ──uses──▶ Model (Data)
+View (views) ──uses──▶ ViewModel (manager Cubit) ──uses──▶ Model (data/repos)
 ```
 
 - **View** knows about ViewModel (reads state, calls methods).
 - **ViewModel** knows about Model (fetches data, transforms it).
 - **Model** knows about nothing above it (pure data).
 
-> **For Defense:** "We use MVVM where the View is our Screen, the ViewModel is our Cubit, and the Model is our data layer. Combined with Feature-Based Architecture, each feature is an independent folder with its own MVVM layers."
+> **For Defense:** "We use the same MVVM folders as the course sample: repos in data, Cubits in presentation/manager, Views in presentation/views. Combined with Feature-Based Architecture, each feature is an independent folder."
 
 ---
 
@@ -143,69 +144,55 @@ View (Screen) ──uses──▶ ViewModel (Cubit) ──uses──▶ Model (D
 ```
 lib/
 │
-├── main.dart                                    # App entry point
+├── main.dart
+├── firebase_options.dart
 │
-├── app/                                         # App-level configuration
-│   ├── app.dart                                # MaterialApp setup + MultiBlocProvider
-│   └── theme.dart                              # ThemeData (dark theme, colors)
+├── app/
+│   ├── app.dart                                # MaterialApp + MultiBlocProvider
+│   └── main_shell.dart                         # 5-tab bottom navigation
 │
-├── core/                                        # Shared utilities
+├── cubits/theme_cubit/
+│   ├── theme_cubit.dart                        # Dark/light theme ViewModel
+│   └── theme_state.dart
+│
+├── core/
+│   ├── theme/app_theme.dart                    # Dark + light ThemeData
 │   ├── services/
 │   │   ├── api_service.dart                    # Dio HTTP client (all TMDB calls)
-│   │   └── api_constants.dart                  # Base URL, API key, image URLs
+│   │   ├── api_constants.dart
+│   │   └── prefs_service.dart
 │   └── widgets/
-│       ├── movie_card.dart                     # Reusable movie card widget
-│       ├── loading_indicator.dart              # Centered loading spinner
-│       └── error_view.dart                     # Error message + retry button
+│       ├── movie_card.dart
+│       ├── loading_indicator.dart
+│       └── error_view.dart
 │
-├── features/                                    # Feature-Based Architecture
-│   │
-│   ├── auth/                                   # Feature 1: Firebase Authentication
-│   │   ├── data/
-│   │   │   └── auth_service.dart              # FirebaseAuth + GoogleSignIn wrapper
-│   │   ├── logic/
-│   │   │   ├── auth_cubit.dart                # ViewModel: manages auth state
-│   │   │   └── auth_state.dart                # States: Initial, Loading, Authenticated, etc.
-│   │   └── presentation/
-│   │       ├── login_screen.dart              # View: Login UI
-│   │       └── splash_screen.dart             # View: Splash + auth check
-│   │
-│   ├── watchlist/                              # Feature 2: Firebase Firestore
-│   │   ├── data/
-│   │   │   └── watchlist_service.dart          # Firestore CRUD operations
-│   │   ├── logic/
-│   │   │   ├── watchlist_cubit.dart            # ViewModel: manages watchlist state
-│   │   │   └── watchlist_state.dart            # States: Initial, Loaded, Error
-│   │   └── presentation/
-│   │       └── watchlist_screen.dart           # View: Saved movies list
-│   │
-│   └── movies/                                 # Features 3,4,5,6: API Integration
-│       ├── data/
-│       │   ├── models/
-│       │   │   ├── movie.dart                 # Movie list model (from API)
-│       │   │   └── movie_detail.dart          # Movie detail model (from API)
-│       │   └── movie_repository.dart          # Calls ApiService, returns models
-│       ├── logic/
-│       │   ├── home/
-│       │   │   ├── home_cubit.dart            # ViewModel: trending + popular
-│       │   │   └── home_state.dart            # States for home data
-│       │   ├── search/
-│       │   │   ├── search_cubit.dart          # ViewModel: search results
-│       │   │   └── search_state.dart          # States for search
-│       │   └── detail/
-│       │       ├── detail_cubit.dart          # ViewModel: single movie detail
-│       │       └── detail_state.dart          # States for detail
-│       └── presentation/
-│           ├── home_screen.dart               # View: Trending + Popular
-│           ├── search_screen.dart             # View: Search bar + results
-│           └── detail_screen.dart             # View: Full movie info
-│
-└── backend/                                     # BONUS: Backend feature
-    ├── data/
-    │   └── backend_service.dart                # Dio call to our custom backend
-    └── logic/
-        ├── recommendation_cubit.dart           # ViewModel: fetches recommendation
-        └── recommendation_state.dart           # States for recommendation
+└── features/
+    ├── auth/
+    │   ├── data/repos/auth_repo.dart
+    │   └── presentation/
+    │       ├── manager/auth_cubit.dart, auth_state.dart
+    │       └── views/login_view.dart, splash_view.dart
+    ├── watchlist/
+    │   ├── data/repos/watchlist_repo.dart
+    │   └── presentation/
+    │       ├── manager/watchlist_cubit.dart, watchlist_state.dart
+    │       └── views/watchlist_view.dart
+    ├── watched/
+    │   ├── data/repos/watched_repo.dart
+    │   └── presentation/
+    │       ├── manager/watched_cubit.dart, watched_state.dart
+    │       └── views/watched_view.dart
+    ├── movies/
+    │   ├── data/models/movie.dart, movie_detail.dart
+    │   ├── data/repos/movies_repo.dart
+    │   └── presentation/
+    │       ├── manager/home|search|detail|browse/
+    │       └── views/home_view.dart, search_view.dart, detail_view.dart, browse_view.dart
+    ├── settings/
+    │   └── presentation/views/settings_view.dart
+    └── recommendation/
+        ├── data/repos/recommendation_repo.dart
+        └── presentation/manager/recommendation_cubit.dart, recommendation_state.dart
 ```
 
 ### Why This Structure? (Defense Answer)
@@ -213,8 +200,8 @@ lib/
 | Question | Answer |
 |---|---|
 | Why Feature-Based? | "Each feature is independent. If we remove `watchlist/`, the rest of the app still works." |
-| Why MVVM inside features? | "Separation of concerns. Data handles API/Firestore. Cubit handles logic. Screen handles UI." |
-| Where is the ViewModel? | "The Cubit IS the ViewModel. It receives events, processes data, and emits states that the View reacts to." |
+| Why MVVM inside features? | "Separation of concerns. Repos handle data. Cubits in manager handle logic. Views handle UI." |
+| Where is the ViewModel? | "The Cubit in presentation/manager. Same pattern as the doctor's sample project." |
 | What is `core/`? | "Shared code used by multiple features — the API client, constants, and reusable widgets." |
 
 ---
@@ -430,9 +417,9 @@ That's it. ~25 lines of JavaScript. Deployed on Render for free.
 
 ### How It Integrates with the Flutter App
 
-1. `backend_service.dart` — A Dio `GET` call to `https://your-app.onrender.com/api/recommendation`.
-2. `RecommendationCubit` — Fetches on Home screen init, emits the recommendation data.
-3. Home screen — Shows a small "Staff Pick" card at the top with the recommendation.
+1. `recommendation_repo.dart` — A Dio `GET` call to `https://your-app.onrender.com/api/recommendation`.
+2. `RecommendationCubit` — Fetches on Home view init, emits the recommendation data.
+3. Home view — Shows a small "Staff Pick" card at the top with the recommendation.
 
 ### Deployment Steps (5 Minutes)
 
@@ -452,9 +439,9 @@ That's it. ~25 lines of JavaScript. Deployed on Render for free.
 
 | Student | Features Owned | Files They Must Know |
 |---|---|---|
-| **Student A** | F1 (Auth) + F2 (Watchlist) + Bonus Backend | `auth/`, `watchlist/`, `backend/`, `main.dart`, `app.dart` |
-| **Student B** | F3 (Trending) + F4 (Popular) + Core Services | `movies/logic/home/`, `core/services/`, `movie_repository.dart` |
-| **Student C** | F5 (Search) + F6 (Detail) + UI Widgets | `movies/logic/search/`, `movies/logic/detail/`, `core/widgets/`, all screens |
+| **Student A** | F1 (Auth) + F2 (Watchlist) + Bonus Backend | `auth/`, `watchlist/`, `features/recommendation/`, `server/`, `main.dart`, `app.dart` |
+| **Student B** | F3 (Trending) + F4 (Popular) + Core Services | `movies/presentation/manager/home/`, `core/services/`, `movies_repo.dart` |
+| **Student C** | F5 (Search) + F6 (Detail) + UI Widgets | `movies/presentation/manager/search/`, `movies/presentation/manager/detail/`, `core/widgets/`, all views |
 
 ### Key Questions Every Student Must Answer
 

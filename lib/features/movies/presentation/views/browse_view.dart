@@ -1,21 +1,21 @@
 import 'package:cinescope/core/widgets/error_view.dart';
 import 'package:cinescope/core/widgets/loading_indicator.dart';
 import 'package:cinescope/core/widgets/movie_card.dart';
-import 'package:cinescope/features/movies/logic/browse/browse_cubit.dart';
-import 'package:cinescope/features/movies/logic/browse/browse_state.dart';
-import 'package:cinescope/features/movies/presentation/detail_screen.dart';
+import 'package:cinescope/features/movies/presentation/manager/browse/browse_cubit.dart';
+import 'package:cinescope/features/movies/presentation/manager/browse/browse_state.dart';
+import 'package:cinescope/features/movies/presentation/views/detail_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// Browse movies with working genre filters and sort dropdown.
-class BrowseScreen extends StatefulWidget {
-  const BrowseScreen({super.key});
+class BrowseView extends StatefulWidget {
+  const BrowseView({super.key});
 
   @override
-  State<BrowseScreen> createState() => _BrowseScreenState();
+  State<BrowseView> createState() => _BrowseViewState();
 }
 
-class _BrowseScreenState extends State<BrowseScreen> {
+class _BrowseViewState extends State<BrowseView> {
   static const _genres = [
     'All',
     'Action',
@@ -37,7 +37,7 @@ class _BrowseScreenState extends State<BrowseScreen> {
   void _openDetail(int movieId) {
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (_) => DetailScreen(movieId: movieId)),
+      MaterialPageRoute(builder: (_) => DetailView(movieId: movieId)),
     );
   }
 

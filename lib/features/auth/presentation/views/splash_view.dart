@@ -1,19 +1,19 @@
 import 'package:cinescope/app/main_shell.dart';
-import 'package:cinescope/features/auth/logic/auth_cubit.dart';
-import 'package:cinescope/features/auth/logic/auth_state.dart';
-import 'package:cinescope/features/auth/presentation/login_screen.dart';
+import 'package:cinescope/features/auth/presentation/manager/auth_cubit.dart';
+import 'package:cinescope/features/auth/presentation/manager/auth_state.dart';
+import 'package:cinescope/features/auth/presentation/views/login_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-/// App launch screen — checks auth then routes to Login or Home.
-class SplashScreen extends StatefulWidget {
-  const SplashScreen({super.key});
+/// App launch view — checks auth then routes to Login or Home.
+class SplashView extends StatefulWidget {
+  const SplashView({super.key});
 
   @override
-  State<SplashScreen> createState() => _SplashScreenState();
+  State<SplashView> createState() => _SplashViewState();
 }
 
-class _SplashScreenState extends State<SplashScreen> {
+class _SplashViewState extends State<SplashView> {
   bool _canNavigate = false;
 
   @override
@@ -39,7 +39,7 @@ class _SplashScreenState extends State<SplashScreen> {
     } else if (state is Unauthenticated || state is AuthError) {
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (_) => const LoginScreen()),
+        MaterialPageRoute(builder: (_) => const LoginView()),
       );
     }
   }

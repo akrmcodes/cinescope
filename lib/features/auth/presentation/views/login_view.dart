@@ -1,12 +1,12 @@
 import 'package:cinescope/app/main_shell.dart';
-import 'package:cinescope/features/auth/logic/auth_cubit.dart';
-import 'package:cinescope/features/auth/logic/auth_state.dart';
+import 'package:cinescope/features/auth/presentation/manager/auth_cubit.dart';
+import 'package:cinescope/features/auth/presentation/manager/auth_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-/// Google Sign-In screen for unauthenticated users.
-class LoginScreen extends StatelessWidget {
-  const LoginScreen({super.key});
+/// Google Sign-In view for unauthenticated users.
+class LoginView extends StatelessWidget {
+  const LoginView({super.key});
 
   @override
   Widget build(BuildContext context) {

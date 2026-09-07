@@ -4,7 +4,7 @@ import 'package:cinescope/features/movies/data/models/movie.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Local storage for watched movies via SharedPreferences.
-class WatchedService {
+class WatchedRepo {
   static const String _watchedKey = 'watchedMovies';
 
   /// Returns all movies the user has marked as watched.

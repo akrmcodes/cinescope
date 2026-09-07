@@ -1,18 +1,18 @@
 import 'package:cinescope/features/movies/data/models/movie.dart';
-import 'package:cinescope/features/watched/data/watched_service.dart';
-import 'package:cinescope/features/watched/logic/watched_state.dart';
+import 'package:cinescope/features/watched/data/repos/watched_repo.dart';
+import 'package:cinescope/features/watched/presentation/manager/watched_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// Manages movies marked as watched (stored locally in SharedPreferences).
 class WatchedCubit extends Cubit<WatchedState> {
-  WatchedCubit(this._watchedService) : super(const WatchedInitial());
+  WatchedCubit(this._watchedRepo) : super(const WatchedInitial());
 
-  final WatchedService _watchedService;
+  final WatchedRepo _watchedRepo;
 
   /// Loads all watched movies from SharedPreferences.
   Future<void> loadWatched() async {
     try {
-      final movies = await _watchedService.getWatchedMovies();
+      final movies = await _watchedRepo.getWatchedMovies();
       emit(WatchedLoaded(movies));
     } catch (e) {
       emit(WatchedError(e.toString()));
@@ -22,7 +22,7 @@ class WatchedCubit extends Cubit<WatchedState> {
   /// Marks a movie as watched and reloads the list.
   Future<void> addMovie(Movie movie) async {
     try {
-      await _watchedService.addMovie(movie);
+      await _watchedRepo.addMovie(movie);
       await loadWatched();
     } catch (e) {
       emit(WatchedError(e.toString()));
@@ -32,7 +32,7 @@ class WatchedCubit extends Cubit<WatchedState> {
   /// Removes a movie from the watched list and reloads.
   Future<void> removeMovie(int movieId) async {
     try {
-      await _watchedService.removeMovie(movieId);
+      await _watchedRepo.removeMovie(movieId);
       await loadWatched();
     } catch (e) {
       emit(WatchedError(e.toString()));

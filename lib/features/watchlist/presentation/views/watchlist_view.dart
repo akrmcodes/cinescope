@@ -3,22 +3,22 @@ import 'package:cinescope/core/services/api_constants.dart';
 import 'package:cinescope/core/widgets/error_view.dart';
 import 'package:cinescope/core/widgets/loading_indicator.dart';
 import 'package:cinescope/features/movies/data/models/movie.dart';
-import 'package:cinescope/features/movies/presentation/detail_screen.dart';
-import 'package:cinescope/features/watched/logic/watched_cubit.dart';
-import 'package:cinescope/features/watchlist/logic/watchlist_cubit.dart';
-import 'package:cinescope/features/watchlist/logic/watchlist_state.dart';
+import 'package:cinescope/features/movies/presentation/views/detail_view.dart';
+import 'package:cinescope/features/watched/presentation/manager/watched_cubit.dart';
+import 'package:cinescope/features/watchlist/presentation/manager/watchlist_cubit.dart';
+import 'package:cinescope/features/watchlist/presentation/manager/watchlist_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// Watchlist tab — saved movies with overflow menu.
-class WatchlistScreen extends StatefulWidget {
-  const WatchlistScreen({super.key});
+class WatchlistView extends StatefulWidget {
+  const WatchlistView({super.key});
 
   @override
-  State<WatchlistScreen> createState() => _WatchlistScreenState();
+  State<WatchlistView> createState() => _WatchlistViewState();
 }
 
-class _WatchlistScreenState extends State<WatchlistScreen> {
+class _WatchlistViewState extends State<WatchlistView> {
   @override
   void initState() {
     super.initState();
@@ -28,7 +28,7 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
   void _openDetail(int movieId) {
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (_) => DetailScreen(movieId: movieId)),
+      MaterialPageRoute(builder: (_) => DetailView(movieId: movieId)),
     );
   }
 

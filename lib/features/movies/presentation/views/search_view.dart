@@ -1,21 +1,21 @@
 import 'package:cinescope/core/widgets/error_view.dart';
 import 'package:cinescope/core/widgets/loading_indicator.dart';
 import 'package:cinescope/core/widgets/movie_card.dart';
-import 'package:cinescope/features/movies/logic/search/search_cubit.dart';
-import 'package:cinescope/features/movies/logic/search/search_state.dart';
-import 'package:cinescope/features/movies/presentation/detail_screen.dart';
+import 'package:cinescope/features/movies/presentation/manager/search/search_cubit.dart';
+import 'package:cinescope/features/movies/presentation/manager/search/search_state.dart';
+import 'package:cinescope/features/movies/presentation/views/detail_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// Search movies with debounced TMDB queries.
-class SearchScreen extends StatefulWidget {
-  const SearchScreen({super.key});
+class SearchView extends StatefulWidget {
+  const SearchView({super.key});
 
   @override
-  State<SearchScreen> createState() => _SearchScreenState();
+  State<SearchView> createState() => _SearchViewState();
 }
 
-class _SearchScreenState extends State<SearchScreen> {
+class _SearchViewState extends State<SearchView> {
   final TextEditingController _controller = TextEditingController();
 
   @override
@@ -27,7 +27,7 @@ class _SearchScreenState extends State<SearchScreen> {
   void _openDetail(int movieId) {
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (_) => DetailScreen(movieId: movieId)),
+      MaterialPageRoute(builder: (_) => DetailView(movieId: movieId)),
     );
   }
 

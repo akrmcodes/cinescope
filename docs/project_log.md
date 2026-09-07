@@ -5,6 +5,23 @@ Agents must append an entry after every completed task.
 
 ---
 
+## 2026-09-07 — Align folders with doctor's MVVM sample
+
+**Phase:** Architecture — folder alignment  
+**Status:** Done
+
+### What changed
+- Feature layout now matches the sample: `data/repos` (Model), `presentation/manager` (Cubit ViewModel), `presentation/views` (`*_view.dart`)
+- Renamed services to repos: `AuthRepo`, `WatchlistRepo`, `WatchedRepo`, `MoviesRepo`, `RecommendationRepo`
+- Moved theme Cubit to `lib/cubits/theme_cubit/`; theme to `lib/core/theme/app_theme.dart`
+- Moved bonus client from `lib/backend/` to `lib/features/recommendation/`
+- Deleted leftover `logic/`, `backend/`, and `core/routing/` folders
+- Updated `docs/plan.md`, Appendix A, `AGENTS.md`, and architecture Cursor rules
+- `flutter analyze` — zero issues
+
+### Notes
+- Defense line: same MVVM folders as the sample (repos / manager / views). No GetIt, dartz, or named-route tables.
+
 ## 2026-09-07 — Student-friendly code simplification
 
 **Phase:** Phase 7 — Polish for defense  

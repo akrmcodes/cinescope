@@ -1,21 +1,21 @@
 import 'package:equatable/equatable.dart';
 
-/// States for [SettingsCubit].
-sealed class SettingsState extends Equatable {
-  const SettingsState();
+/// States for [ThemeCubit].
+sealed class ThemeState extends Equatable {
+  const ThemeState();
 
   @override
   List<Object?> get props => [];
 }
 
-/// Before settings are loaded from SharedPreferences.
-class SettingsInitial extends SettingsState {
-  const SettingsInitial();
+/// Before theme preference is loaded from SharedPreferences.
+class ThemeInitial extends ThemeState {
+  const ThemeInitial();
 }
 
 /// Theme preference loaded.
-class SettingsLoaded extends SettingsState {
-  const SettingsLoaded({required this.isDarkMode});
+class ThemeLoaded extends ThemeState {
+  const ThemeLoaded({required this.isDarkMode});
 
   final bool isDarkMode;
 

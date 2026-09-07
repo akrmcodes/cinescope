@@ -3,21 +3,21 @@ import 'package:cinescope/core/services/api_constants.dart';
 import 'package:cinescope/core/widgets/error_view.dart';
 import 'package:cinescope/core/widgets/loading_indicator.dart';
 import 'package:cinescope/features/movies/data/models/movie.dart';
-import 'package:cinescope/features/movies/presentation/detail_screen.dart';
-import 'package:cinescope/features/watched/logic/watched_cubit.dart';
-import 'package:cinescope/features/watched/logic/watched_state.dart';
+import 'package:cinescope/features/movies/presentation/views/detail_view.dart';
+import 'package:cinescope/features/watched/presentation/manager/watched_cubit.dart';
+import 'package:cinescope/features/watched/presentation/manager/watched_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// Movies the user has marked as watched (stored in SharedPreferences).
-class WatchedScreen extends StatefulWidget {
-  const WatchedScreen({super.key});
+class WatchedView extends StatefulWidget {
+  const WatchedView({super.key});
 
   @override
-  State<WatchedScreen> createState() => _WatchedScreenState();
+  State<WatchedView> createState() => _WatchedViewState();
 }
 
-class _WatchedScreenState extends State<WatchedScreen> {
+class _WatchedViewState extends State<WatchedView> {
   @override
   void initState() {
     super.initState();
@@ -27,7 +27,7 @@ class _WatchedScreenState extends State<WatchedScreen> {
   void _openDetail(int movieId) {
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (_) => DetailScreen(movieId: movieId)),
+      MaterialPageRoute(builder: (_) => DetailView(movieId: movieId)),
     );
   }
 

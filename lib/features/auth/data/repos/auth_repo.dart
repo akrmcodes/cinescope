@@ -2,7 +2,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
 /// Firebase Authentication wrapper for Google Sign-In.
-class AuthService {
+class AuthRepo {
   /// Signs in with Google and returns the Firebase [User].
   Future<User?> signInWithGoogle() async {
     await GoogleSignIn.instance.initialize();

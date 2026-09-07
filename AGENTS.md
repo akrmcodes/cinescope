@@ -16,17 +16,18 @@ Flutter · Cubit (`flutter_bloc`) · Dio · Firebase Auth + Firestore · SharedP
 ## Structure
 
 ```
-lib/features/<feature>/{data,logic,presentation}/
-lib/core/{services,widgets}/
-lib/app/          # MaterialApp + theme
-lib/backend/      # bonus recommendation client
+lib/features/<feature>/{data,presentation/manager,presentation/views}/
+lib/core/{services,widgets,theme}/
+lib/app/                    # MaterialApp + MainShell
+lib/cubits/theme_cubit/     # app-wide theme
+lib/features/recommendation/  # bonus recommendation client
 ```
 
 ## Hard Rules
 
 - Cubit only (not Bloc events); tri-state: Initial → Loading → Loaded/Error
 - UI: dark theme, Amber `#F5A623`, standard widgets, reuse core widgets
-- Dependency flow: presentation → logic → data only
+- Dependency flow: views → manager (Cubit) → data/repos only
 - After each completed task → append to `docs/project_log.md`
 
 Cursor-specific scoped rules live in `.cursor/rules/*.mdc`.

@@ -1,25 +1,25 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:cinescope/backend/logic/recommendation_cubit.dart';
-import 'package:cinescope/backend/logic/recommendation_state.dart';
+import 'package:cinescope/features/recommendation/presentation/manager/recommendation_cubit.dart';
+import 'package:cinescope/features/recommendation/presentation/manager/recommendation_state.dart';
 import 'package:cinescope/core/services/api_constants.dart';
 import 'package:cinescope/core/widgets/error_view.dart';
 import 'package:cinescope/core/widgets/loading_indicator.dart';
 import 'package:cinescope/core/widgets/movie_card.dart';
-import 'package:cinescope/features/movies/logic/home/home_cubit.dart';
-import 'package:cinescope/features/movies/logic/home/home_state.dart';
-import 'package:cinescope/features/movies/presentation/detail_screen.dart';
+import 'package:cinescope/features/movies/presentation/manager/home/home_cubit.dart';
+import 'package:cinescope/features/movies/presentation/manager/home/home_state.dart';
+import 'package:cinescope/features/movies/presentation/views/detail_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// Home tab — trending, popular movies, and Staff Pick.
-class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+class HomeView extends StatefulWidget {
+  const HomeView({super.key});
 
   @override
-  State<HomeScreen> createState() => _HomeScreenState();
+  State<HomeView> createState() => _HomeViewState();
 }
 
-class _HomeScreenState extends State<HomeScreen> {
+class _HomeViewState extends State<HomeView> {
   @override
   void initState() {
     super.initState();
@@ -30,7 +30,7 @@ class _HomeScreenState extends State<HomeScreen> {
   void _openDetail(int movieId) {
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (_) => DetailScreen(movieId: movieId)),
+      MaterialPageRoute(builder: (_) => DetailView(movieId: movieId)),
     );
   }
 

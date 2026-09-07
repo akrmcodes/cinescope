@@ -4,26 +4,26 @@ import 'package:cinescope/core/widgets/error_view.dart';
 import 'package:cinescope/core/widgets/loading_indicator.dart';
 import 'package:cinescope/features/movies/data/models/movie.dart';
 import 'package:cinescope/features/movies/data/models/movie_detail.dart';
-import 'package:cinescope/features/movies/logic/detail/detail_cubit.dart';
-import 'package:cinescope/features/movies/logic/detail/detail_state.dart';
-import 'package:cinescope/features/watched/logic/watched_cubit.dart';
-import 'package:cinescope/features/watched/logic/watched_state.dart';
-import 'package:cinescope/features/watchlist/logic/watchlist_cubit.dart';
-import 'package:cinescope/features/watchlist/logic/watchlist_state.dart';
+import 'package:cinescope/features/movies/presentation/manager/detail/detail_cubit.dart';
+import 'package:cinescope/features/movies/presentation/manager/detail/detail_state.dart';
+import 'package:cinescope/features/watched/presentation/manager/watched_cubit.dart';
+import 'package:cinescope/features/watched/presentation/manager/watched_state.dart';
+import 'package:cinescope/features/watchlist/presentation/manager/watchlist_cubit.dart';
+import 'package:cinescope/features/watchlist/presentation/manager/watchlist_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// Full movie details with backdrop, genres, watchlist, and watched toggles.
-class DetailScreen extends StatefulWidget {
-  const DetailScreen({super.key, required this.movieId});
+class DetailView extends StatefulWidget {
+  const DetailView({super.key, required this.movieId});
 
   final int movieId;
 
   @override
-  State<DetailScreen> createState() => _DetailScreenState();
+  State<DetailView> createState() => _DetailViewState();
 }
 
-class _DetailScreenState extends State<DetailScreen> {
+class _DetailViewState extends State<DetailView> {
   @override
   void initState() {
     super.initState();

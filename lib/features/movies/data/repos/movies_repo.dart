@@ -3,8 +3,8 @@ import 'package:cinescope/features/movies/data/models/movie.dart';
 import 'package:cinescope/features/movies/data/models/movie_detail.dart';
 
 /// Delegates TMDB API calls to [ApiService].
-class MovieRepository {
-  MovieRepository(this._apiService);
+class MoviesRepo {
+  MoviesRepo(this._apiService);
 
   final ApiService _apiService;
 

@@ -2,8 +2,8 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cinescope/features/movies/data/models/movie.dart';
 
 /// Firestore CRUD for the user's watchlist.
-class WatchlistService {
-  WatchlistService({FirebaseFirestore? firestore})
+class WatchlistRepo {
+  WatchlistRepo({FirebaseFirestore? firestore})
       : _firestore = firestore ?? FirebaseFirestore.instance;
 
   final FirebaseFirestore _firestore;

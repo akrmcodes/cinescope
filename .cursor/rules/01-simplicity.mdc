@@ -21,7 +21,7 @@ This app will be explained by students. Every change must stay teachable.
 - Introduce GetX, Riverpod, Provider, go_router, freezed, code generation, DI frameworks
 - Over-abstract (no deep inheritance, no premature “utils” layers)
 - Write clever one-liners students cannot explain
-- Build elaborate animations, custom painters, or complex theming beyond `theme.dart`
+- Build elaborate animations, custom painters, or complex theming beyond `app_theme.dart`
 
 ## Design UI Simply
 

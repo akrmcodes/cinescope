@@ -27,7 +27,7 @@ Do not add frameworks, databases, ORMs, auth, or middleware beyond Express defau
 
 ## Flutter Side
 
-- Client: `lib/backend/data/backend_service.dart` (Dio)
+- Client: `lib/features/recommendation/data/repos/recommendation_repo.dart` (Dio)
 - State: `RecommendationCubit`
 - Home shows a small “Staff Pick” card; if the backend sleeps/fails, **hide** the section — never crash the app
 

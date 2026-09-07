@@ -1,22 +1,22 @@
-import 'package:cinescope/app/theme.dart';
-import 'package:cinescope/backend/data/backend_service.dart';
-import 'package:cinescope/backend/logic/recommendation_cubit.dart';
+import 'package:cinescope/core/theme/app_theme.dart';
 import 'package:cinescope/core/services/api_service.dart';
 import 'package:cinescope/core/services/prefs_service.dart';
-import 'package:cinescope/features/auth/data/auth_service.dart';
-import 'package:cinescope/features/auth/logic/auth_cubit.dart';
-import 'package:cinescope/features/auth/presentation/splash_screen.dart';
-import 'package:cinescope/features/movies/data/movie_repository.dart';
-import 'package:cinescope/features/movies/logic/browse/browse_cubit.dart';
-import 'package:cinescope/features/movies/logic/detail/detail_cubit.dart';
-import 'package:cinescope/features/movies/logic/home/home_cubit.dart';
-import 'package:cinescope/features/movies/logic/search/search_cubit.dart';
-import 'package:cinescope/features/settings/logic/settings_cubit.dart';
-import 'package:cinescope/features/settings/logic/settings_state.dart';
-import 'package:cinescope/features/watchlist/data/watchlist_service.dart';
-import 'package:cinescope/features/watchlist/logic/watchlist_cubit.dart';
-import 'package:cinescope/features/watched/data/watched_service.dart';
-import 'package:cinescope/features/watched/logic/watched_cubit.dart';
+import 'package:cinescope/cubits/theme_cubit/theme_cubit.dart';
+import 'package:cinescope/cubits/theme_cubit/theme_state.dart';
+import 'package:cinescope/features/auth/data/repos/auth_repo.dart';
+import 'package:cinescope/features/auth/presentation/manager/auth_cubit.dart';
+import 'package:cinescope/features/auth/presentation/views/splash_view.dart';
+import 'package:cinescope/features/movies/data/repos/movies_repo.dart';
+import 'package:cinescope/features/movies/presentation/manager/browse/browse_cubit.dart';
+import 'package:cinescope/features/movies/presentation/manager/detail/detail_cubit.dart';
+import 'package:cinescope/features/movies/presentation/manager/home/home_cubit.dart';
+import 'package:cinescope/features/movies/presentation/manager/search/search_cubit.dart';
+import 'package:cinescope/features/recommendation/data/repos/recommendation_repo.dart';
+import 'package:cinescope/features/recommendation/presentation/manager/recommendation_cubit.dart';
+import 'package:cinescope/features/watchlist/data/repos/watchlist_repo.dart';
+import 'package:cinescope/features/watchlist/presentation/manager/watchlist_cubit.dart';
+import 'package:cinescope/features/watched/data/repos/watched_repo.dart';
+import 'package:cinescope/features/watched/presentation/manager/watched_cubit.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -27,57 +27,56 @@ class CineScopeApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final authService = AuthService();
+    final authRepo = AuthRepo();
     final prefsService = PrefsService();
     final apiService = ApiService();
-    final movieRepository = MovieRepository(apiService);
-    final watchlistService = WatchlistService();
-    final watchedService = WatchedService();
-    final backendService = BackendService();
+    final moviesRepo = MoviesRepo(apiService);
+    final watchlistRepo = WatchlistRepo();
+    final watchedRepo = WatchedRepo();
+    final recommendationRepo = RecommendationRepo();
 
     final userId = FirebaseAuth.instance.currentUser?.uid ?? '';
 
     return MultiBlocProvider(
       providers: [
         BlocProvider(
-          create: (_) => AuthCubit(authService, prefsService),
+          create: (_) => AuthCubit(authRepo, prefsService),
         ),
         BlocProvider(
-          create: (_) => SettingsCubit(prefsService)..loadSettings(),
+          create: (_) => ThemeCubit(prefsService)..loadTheme(),
         ),
         BlocProvider(
-          create: (_) => WatchlistCubit(watchlistService, userId),
+          create: (_) => WatchlistCubit(watchlistRepo, userId),
         ),
         BlocProvider(
-          create: (_) => WatchedCubit(watchedService)..loadWatched(),
+          create: (_) => WatchedCubit(watchedRepo)..loadWatched(),
         ),
         BlocProvider(
-          create: (_) => HomeCubit(movieRepository),
+          create: (_) => HomeCubit(moviesRepo),
         ),
         BlocProvider(
-          create: (_) => BrowseCubit(movieRepository)..loadBrowseData(),
+          create: (_) => BrowseCubit(moviesRepo)..loadBrowseData(),
         ),
         BlocProvider(
-          create: (_) => SearchCubit(movieRepository),
+          create: (_) => SearchCubit(moviesRepo),
         ),
         BlocProvider(
-          create: (_) => DetailCubit(movieRepository),
+          create: (_) => DetailCubit(moviesRepo),
         ),
         BlocProvider(
-          create: (_) => RecommendationCubit(backendService),
+          create: (_) => RecommendationCubit(recommendationRepo),
         ),
       ],
-      child: BlocBuilder<SettingsCubit, SettingsState>(
-        builder: (context, settingsState) {
-          final isDarkMode = settingsState is SettingsLoaded
-              ? settingsState.isDarkMode
-              : true;
+      child: BlocBuilder<ThemeCubit, ThemeState>(
+        builder: (context, themeState) {
+          final isDarkMode =
+              themeState is ThemeLoaded ? themeState.isDarkMode : true;
 
           return MaterialApp(
             title: 'CineScope',
             theme: isDarkMode ? cineScopeTheme : cineScopeLightTheme,
             debugShowCheckedModeBanner: false,
-            home: const SplashScreen(),
+            home: const SplashView(),
           );
         },
       ),

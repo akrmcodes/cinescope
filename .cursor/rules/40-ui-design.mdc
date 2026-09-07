@@ -1,14 +1,14 @@
 ---
 description: Minimalist UI and theme rules for CineScope screens and widgets
 alwaysApply: false
-globs: "**/presentation/**/*.dart,**/widgets/**/*.dart,lib/app/theme.dart"
+globs: "**/presentation/**/*.dart,**/widgets/**/*.dart,lib/core/theme/app_theme.dart"
 ---
 
 # UI & Design (Keep It Simple)
 
 ## Theme
 
-Defined once in `lib/app/theme.dart`:
+Defined once in `lib/core/theme/app_theme.dart`:
 
 | Token | Value |
 |---|---|

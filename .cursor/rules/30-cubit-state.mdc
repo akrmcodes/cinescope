@@ -1,7 +1,7 @@
 ---
 description: Cubit state-management patterns for CineScope (flutter_bloc)
 alwaysApply: false
-globs: "**/logic/**/*.dart"
+globs: "**/presentation/manager/**/*.dart"
 ---
 
 # Cubit Patterns
@@ -25,7 +25,7 @@ All states extend `Equatable` and override `props`.
 class HomeCubit extends Cubit<HomeState> {
   HomeCubit(this._repository) : super(HomeInitial());
 
-  final MovieRepository _repository;
+  final MoviesRepo _repository;
 
   Future<void> fetchHomeData() async {
     emit(HomeLoading());
@@ -43,7 +43,7 @@ class HomeCubit extends Cubit<HomeState> {
 
 - One Cubit per concern (`AuthCubit`, `HomeCubit`, `SearchCubit`, …)
 - Constructor-inject services/repositories (no service locators)
-- UI uses `BlocBuilder` / `BlocListener` — never call services from screens
+- UI uses `BlocBuilder` / `BlocListener` — never call repos from views
 - `SearchCubit`: debounce ~500ms with `Timer`; cancel in `close()`
 - Keep methods named after user intent: `signInWithGoogle`, `addMovie`, `search`
 
