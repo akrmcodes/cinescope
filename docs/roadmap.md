@@ -732,12 +732,86 @@ Practice these common modification requests:
 
 ---
 
+## Phase 7: Creative UI Enhancement
+
+**Goal:** Add simple creative polish — bottom navigation, browse/watched/settings screens, and watchlist overflow menus — without breaking the 6 core professor features.
+
+**Prerequisites:** Phase 5 complete (all screens functional)
+
+### Task Checklist
+
+**7.1 Roadmap**
+
+- [x] Add Phase 7 section to `docs/roadmap.md` + update Appendix A file list
+
+**7.2 Main Shell (Layout)**
+
+- [x] Create `lib/app/main_shell.dart` — `BottomNavigationBar` + `IndexedStack` with 5 tabs: Home, Browse, Watchlist, Watched, Settings
+- [x] Refactor auth navigation: Splash/Login → `MainShell` (not `HomeScreen` directly)
+- [x] Slim `HomeScreen` AppBar — Search only; remove Watchlist + Logout icons
+
+**7.3 Watchlist Overflow Menu**
+
+- [x] Add `PopupMenuButton` (⋮) on each watchlist row
+- [x] Menu items: View Details, Remove from Watchlist, Mark as Watched (stub → SnackBar in 7A)
+- [x] Keep swipe-to-remove `Dismissible` gesture
+
+**7.4 Browse Screen (Layout)**
+
+- [x] Create `lib/features/movies/presentation/browse_screen.dart`
+- [x] Genre `FilterChip` row (All, Action, Comedy, Drama, Sci-Fi, Horror)
+- [x] Sort `DropdownButton` (Popular / Top Rated)
+- [x] 2-column `GridView` of `MovieCard` using popular movies from `HomeCubit`
+
+**7.5 Watched Screen (Layout)**
+
+- [x] Create `lib/features/watched/presentation/watched_screen.dart`
+- [x] Empty state: icon + "No watched movies yet" + subtitle
+- [x] List row layout template (poster + title + year) ready for 7B data
+
+**7.6 Settings Screen (Layout)**
+
+- [x] Create `lib/features/settings/presentation/settings_screen.dart`
+- [x] `SwitchListTile` dark mode (UI only in 7A; wired in 7B)
+- [x] Sign out `ListTile` → `AuthCubit.signOut()` + navigate to Login
+- [x] TMDB attribution footer text
+
+### Phase 7A Validation Gate ✓
+
+- [x] 5-tab bottom navigation works after login
+- [x] All tab screens render without nested Scaffold conflicts
+- [x] Watchlist overflow menu shows 3 options
+- [x] Browse shows filter chips + movie grid
+- [x] Settings logout works
+- [x] `flutter analyze` = zero issues
+
+---
+
+### Phase 7B — Logic Wiring (Next)
+
+**Goal:** Wire layout placeholders to real data and preferences.
+
+- [ ] **7.8** Add `cineScopeLightTheme` in `theme.dart`; `SettingsCubit` + `PrefsService.isDarkMode` drives `MaterialApp.theme`
+- [ ] **7.9** `BrowseCubit` — client-side filter/sort on popular movies (no new TMDB endpoint)
+- [ ] **7.10** `watched/` feature — `WatchedService` (SharedPreferences JSON), `WatchedCubit`, wire "Mark as Watched"
+- [ ] **7.11** Manual smoke test + `flutter analyze`; append `docs/project_log.md`
+
+### Phase 7B Validation Gate
+
+- [ ] Theme toggle persists across app restarts
+- [ ] Browse filters actually filter the grid
+- [ ] Watched list saves/removes via SharedPreferences
+- [ ] "Mark as Watched" from watchlist menu works
+- [ ] All 6 original professor features still work
+
+---
+
 ## Appendix A: Complete File List
 
 | Location | Files | Purpose |
 |---|---|---|
 | `lib/` | `main.dart` | App entry point |
-| `lib/app/` | `app.dart`, `theme.dart` | App config, theme |
+| `lib/app/` | `app.dart`, `theme.dart`, `main_shell.dart` | App config, theme, bottom nav shell |
 | `lib/core/services/` | `api_service.dart`, `api_constants.dart`, `prefs_service.dart` | Shared services |
 | `lib/core/widgets/` | `movie_card.dart`, `loading_indicator.dart`, `error_view.dart` | Shared widgets |
 | `lib/features/auth/data/` | `auth_service.dart` | Firebase Auth wrapper |
@@ -751,10 +825,12 @@ Practice these common modification requests:
 | `lib/features/movies/logic/home/` | `home_cubit.dart`, `home_state.dart` | Home state management |
 | `lib/features/movies/logic/search/` | `search_cubit.dart`, `search_state.dart` | Search state management |
 | `lib/features/movies/logic/detail/` | `detail_cubit.dart`, `detail_state.dart` | Detail state management |
-| `lib/features/movies/presentation/` | `home_screen.dart`, `search_screen.dart`, `detail_screen.dart` | Movie screens |
+| `lib/features/movies/presentation/` | `home_screen.dart`, `search_screen.dart`, `detail_screen.dart`, `browse_screen.dart` | Movie screens |
+| `lib/features/watched/presentation/` | `watched_screen.dart` | Watched movies screen (SharedPreferences in 7B) |
+| `lib/features/settings/presentation/` | `settings_screen.dart` | Settings + theme toggle |
 | `lib/backend/data/` | `backend_service.dart` | Backend API call |
 | `lib/backend/logic/` | `recommendation_cubit.dart`, `recommendation_state.dart` | Backend state management |
-| **Total** | **~30 files** | Highly manageable for a beginner team |
+| **Total** | **~35 files** | Highly manageable for a beginner team |
 
 ## Appendix B: Package Summary
 

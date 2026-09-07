@@ -5,6 +5,25 @@ Agents must append an entry after every completed task.
 
 ---
 
+## 2026-09-07 — Phase 7A Creative UI (layout first)
+
+**Phase:** Phase 7 — Creative UI Enhancement  
+**Status:** Done
+
+### What changed
+- Added Phase 7A/7B section to `docs/roadmap.md` and updated Appendix A file list
+- Created `lib/app/main_shell.dart` — 5-tab `NavigationBar` + `IndexedStack` (Home, Browse, Watchlist, Watched, Settings)
+- Splash/Login now navigate to `MainShell`; logout moved to Settings tab
+- Refactored `HomeScreen` to tab body only (no nested Scaffold); search icon lives in shell AppBar
+- Watchlist: `PopupMenuButton` per row (View Details, Remove from Watchlist, Mark as Watched stub)
+- New `browse_screen.dart` — genre `FilterChip` row, sort dropdown, popular movies grid
+- New `watched_screen.dart` — empty state + list row template for Phase 7B
+- New `settings_screen.dart` — dark mode switch (UI stub), sign out, TMDB attribution
+- `flutter analyze` — zero issues
+
+### Notes
+- Phase 7B next: theme persistence, browse client-side filters, Watched via SharedPreferences
+
 ## 2026-07-29 — Build verification (Gradle network + device noise)
 
 **Phase:** Phase 6 — Submission Preparation  

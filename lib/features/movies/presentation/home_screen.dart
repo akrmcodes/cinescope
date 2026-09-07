@@ -5,18 +5,14 @@ import 'package:cinescope/core/services/api_constants.dart';
 import 'package:cinescope/core/widgets/error_view.dart';
 import 'package:cinescope/core/widgets/loading_indicator.dart';
 import 'package:cinescope/core/widgets/movie_card.dart';
-import 'package:cinescope/features/auth/logic/auth_cubit.dart';
-import 'package:cinescope/features/auth/presentation/login_screen.dart';
 import 'package:cinescope/features/movies/data/models/movie.dart';
 import 'package:cinescope/features/movies/logic/home/home_cubit.dart';
 import 'package:cinescope/features/movies/logic/home/home_state.dart';
 import 'package:cinescope/features/movies/presentation/detail_screen.dart';
-import 'package:cinescope/features/movies/presentation/search_screen.dart';
-import 'package:cinescope/features/watchlist/presentation/watchlist_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-/// Main screen — trending, popular movies, and Staff Pick.
+/// Home tab body — trending, popular movies, and Staff Pick.
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -39,67 +35,28 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Future<void> _logout() async {
-    await context.read<AuthCubit>().signOut();
-    if (!mounted) return;
-    Navigator.pushAndRemoveUntil(
-      context,
-      MaterialPageRoute(builder: (_) => const LoginScreen()),
-      (_) => false,
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('CineScope'),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.search),
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => const SearchScreen()),
-              );
-            },
-          ),
-          IconButton(
-            icon: const Icon(Icons.bookmark),
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => const WatchlistScreen()),
-              );
-            },
-          ),
-          IconButton(
-            icon: const Icon(Icons.logout),
-            onPressed: _logout,
-          ),
-        ],
-      ),
-      body: BlocBuilder<HomeCubit, HomeState>(
-        builder: (context, state) {
-          if (state is HomeLoading) {
-            return const LoadingIndicator();
-          }
-          if (state is HomeError) {
-            return ErrorView(
-              message: state.message,
-              onRetry: () => context.read<HomeCubit>().fetchHomeData(),
-            );
-          }
-          if (state is HomeLoaded) {
-            return _HomeContent(
-              trending: state.trending,
-              popular: state.popular,
-              onMovieTap: _openDetail,
-            );
-          }
-          return const SizedBox.shrink();
-        },
-      ),
+    return BlocBuilder<HomeCubit, HomeState>(
+      builder: (context, state) {
+        if (state is HomeLoading) {
+          return const LoadingIndicator();
+        }
+        if (state is HomeError) {
+          return ErrorView(
+            message: state.message,
+            onRetry: () => context.read<HomeCubit>().fetchHomeData(),
+          );
+        }
+        if (state is HomeLoaded) {
+          return _HomeContent(
+            trending: state.trending,
+            popular: state.popular,
+            onMovieTap: _openDetail,
+          );
+        }
+        return const SizedBox.shrink();
+      },
     );
   }
 }

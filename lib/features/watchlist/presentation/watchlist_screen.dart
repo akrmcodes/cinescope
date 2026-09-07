@@ -1,13 +1,14 @@
 import 'package:cinescope/core/widgets/error_view.dart';
 import 'package:cinescope/core/widgets/loading_indicator.dart';
 import 'package:cinescope/core/widgets/movie_card.dart';
+import 'package:cinescope/features/movies/data/models/movie.dart';
 import 'package:cinescope/features/movies/presentation/detail_screen.dart';
 import 'package:cinescope/features/watchlist/logic/watchlist_cubit.dart';
 import 'package:cinescope/features/watchlist/logic/watchlist_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-/// Saved movies from Firestore with swipe-to-remove.
+/// Watchlist tab — saved movies with overflow menu and swipe-to-remove.
 class WatchlistScreen extends StatefulWidget {
   const WatchlistScreen({super.key});
 
@@ -29,73 +30,99 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
     );
   }
 
+  void _removeMovie(Movie movie) {
+    context.read<WatchlistCubit>().removeMovie(movie.id);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('${movie.title} removed from watchlist')),
+    );
+  }
+
+  void _handleMenuAction(String action, Movie movie) {
+    switch (action) {
+      case 'details':
+        _openDetail(movie.id);
+      case 'remove':
+        _removeMovie(movie);
+      case 'watched':
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Mark as Watched — coming soon')),
+        );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () => Navigator.pop(context),
-        ),
-        title: const Text('My Watchlist'),
-      ),
-      body: BlocBuilder<WatchlistCubit, WatchlistState>(
-        builder: (context, state) {
-          if (state is WatchlistInitial) {
-            return const LoadingIndicator();
+    return BlocBuilder<WatchlistCubit, WatchlistState>(
+      builder: (context, state) {
+        if (state is WatchlistInitial) {
+          return const LoadingIndicator();
+        }
+        if (state is WatchlistError) {
+          return ErrorView(
+            message: state.message,
+            onRetry: () => context.read<WatchlistCubit>().loadWatchlist(),
+          );
+        }
+        if (state is WatchlistLoaded) {
+          if (state.movies.isEmpty) {
+            return const Center(child: Text('Your watchlist is empty'));
           }
-          if (state is WatchlistError) {
-            return ErrorView(
-              message: state.message,
-              onRetry: () =>
-                  context.read<WatchlistCubit>().loadWatchlist(),
-            );
-          }
-          if (state is WatchlistLoaded) {
-            if (state.movies.isEmpty) {
-              return const Center(
-                child: Text('Your watchlist is empty'),
+          return ListView.builder(
+            padding: const EdgeInsets.all(12),
+            itemCount: state.movies.length,
+            itemBuilder: (context, index) {
+              final movie = state.movies[index];
+              return Dismissible(
+                key: ValueKey(movie.id),
+                direction: DismissDirection.endToStart,
+                background: Container(
+                  alignment: Alignment.centerRight,
+                  padding: const EdgeInsets.only(right: 20),
+                  color: Colors.red.shade800,
+                  child: const Icon(Icons.delete, color: Colors.white),
+                ),
+                onDismissed: (_) => _removeMovie(movie),
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: SizedBox(
+                          height: 160,
+                          child: MovieCard(
+                            movie: movie,
+                            onTap: () => _openDetail(movie.id),
+                          ),
+                        ),
+                      ),
+                      PopupMenuButton<String>(
+                        onSelected: (value) => _handleMenuAction(value, movie),
+                        itemBuilder: (_) => const [
+                          PopupMenuItem(
+                            value: 'details',
+                            child: Text('View Details'),
+                          ),
+                          PopupMenuItem(
+                            value: 'remove',
+                            child: Text('Remove from Watchlist'),
+                          ),
+                          PopupMenuItem(
+                            value: 'watched',
+                            child: Text('Mark as Watched'),
+                          ),
+                        ],
+                        icon: const Icon(Icons.more_vert),
+                      ),
+                    ],
+                  ),
+                ),
               );
-            }
-            return ListView.builder(
-              padding: const EdgeInsets.all(12),
-              itemCount: state.movies.length,
-              itemBuilder: (context, index) {
-                final movie = state.movies[index];
-                return Dismissible(
-                  key: ValueKey(movie.id),
-                  direction: DismissDirection.endToStart,
-                  background: Container(
-                    alignment: Alignment.centerRight,
-                    padding: const EdgeInsets.only(right: 20),
-                    color: Colors.red.shade800,
-                    child: const Icon(Icons.delete, color: Colors.white),
-                  ),
-                  onDismissed: (_) {
-                    context.read<WatchlistCubit>().removeMovie(movie.id);
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text('${movie.title} removed from watchlist'),
-                      ),
-                    );
-                  },
-                  child: Padding(
-                    padding: const EdgeInsets.only(bottom: 12),
-                    child: SizedBox(
-                      height: 160,
-                      child: MovieCard(
-                        movie: movie,
-                        onTap: () => _openDetail(movie.id),
-                      ),
-                    ),
-                  ),
-                );
-              },
-            );
-          }
-          return const SizedBox.shrink();
-        },
-      ),
+            },
+          );
+        }
+        return const SizedBox.shrink();
+      },
     );
   }
 }

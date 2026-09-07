@@ -1,7 +1,7 @@
+import 'package:cinescope/app/main_shell.dart';
 import 'package:cinescope/features/auth/logic/auth_cubit.dart';
 import 'package:cinescope/features/auth/logic/auth_state.dart';
 import 'package:cinescope/features/auth/presentation/login_screen.dart';
-import 'package:cinescope/features/movies/presentation/home_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -41,7 +41,7 @@ class _SplashScreenState extends State<SplashScreen> {
       _hasNavigated = true;
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (_) => const HomeScreen()),
+        MaterialPageRoute(builder: (_) => const MainShell()),
       );
     } else if (state is Unauthenticated || state is AuthError) {
       _hasNavigated = true;

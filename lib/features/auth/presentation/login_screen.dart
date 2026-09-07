@@ -1,6 +1,6 @@
+import 'package:cinescope/app/main_shell.dart';
 import 'package:cinescope/features/auth/logic/auth_cubit.dart';
 import 'package:cinescope/features/auth/logic/auth_state.dart';
-import 'package:cinescope/features/movies/presentation/home_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -15,7 +15,7 @@ class LoginScreen extends StatelessWidget {
         if (state is Authenticated) {
           Navigator.pushReplacement(
             context,
-            MaterialPageRoute(builder: (_) => const HomeScreen()),
+            MaterialPageRoute(builder: (_) => const MainShell()),
           );
         }
         if (state is AuthError) {
